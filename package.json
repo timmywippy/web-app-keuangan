@@ -1,0 +1,26 @@
+{
+  "name": "web-app-keuangan",
+  "version": "0.1.0",
+  "private": true,
+  "description": "App keuangan bisnis & pribadi, local-first, siap dipasang di GitHub Pages (Next.js + React + Tailwind, data di browser)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "preview": "npx --yes serve out",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "xlsx": "0.18.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "^5.9.0"
+  }
+}

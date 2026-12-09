@@ -1,0 +1,14 @@
+# dependensi
+/node_modules
+
+# hasil build Next.js
+/.next
+/out
+
+# env lokal
+.env*
+
+# os & editor
+.DS_Store
+*.log
+*.tsbuildinfo

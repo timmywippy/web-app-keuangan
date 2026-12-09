@@ -1,0 +1,64 @@
+# Deploy otomatis ke GitHub Pages.
+#
+# Setiap kali ada push ke branch `main` (atau dijalankan manual dari tab Actions),
+# workflow ini akan: memasang dependensi, build statis (folder `out/`),
+# lalu menerbitkannya ke GitHub Pages.
+#
+# Sekali saja: di repo -> Settings -> Pages, pilih Source = "GitHub Actions".
+name: Deploy ke GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build statis
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      - name: Pasang Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Tentukan basePath dari nama repo
+        # GitHub Pages project site dilayani dari /<nama-repo>, jadi aset harus
+        # memakai prefix itu. Nama repo diambil otomatis, tidak perlu diubah manual.
+        run: echo "NEXT_PUBLIC_BASE_PATH=/${GITHUB_REPOSITORY#*/}" >> "$GITHUB_ENV"
+
+      - name: Pasang dependensi
+        run: npm ci
+
+      - name: Build statis
+        run: npm run build
+
+      - name: Unggah hasil build
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    name: Terbitkan
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy ke GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,1 +1,295 @@
-InVzZSBjbGllbnQiOwoKaW1wb3J0IHsgdXNlUmVmLCB1c2VTdGF0ZSB9IGZyb20gInJlYWN0IjsKaW1wb3J0IHR5cGUgeyBCb29rLCBUcmFuc2FjdGlvbiB9IGZyb20gIkAvbGliL3R5cGVzIjsKaW1wb3J0IHsgQk9PS1MsIEJPT0tfTEFCRUwgfSBmcm9tICJAL2xpYi90eXBlcyI7CmltcG9ydCB7CiAgQ0FLVVBBTl9MQUJFTCwKICBuYW1hQmVya2FzLAogIHJlbnRhbmdUYW5nZ2FsLAogIHNhcmluZ0Nha3VwYW4sCiAgdW5kdWhDYWRhbmdhbkpzb24sCiAgdW5kdWhDc3YsCiAgdW5kdWhYbHN4LAogIHR5cGUgQ2FrdXBhbkVrc3BvciwKfSBmcm9tICJAL2xpYi9leHBvcnQvZXhwb3J0ZXJzIjsKaW1wb3J0IHsgbm9ybWFsa2FuRGFmdGFyIH0gZnJvbSAiQC9saWIvc3RvcmFnZS9sb2NhbFN0b3JlIjsKaW1wb3J0IHsgdXNlVG9hc3QgfSBmcm9tICJAL2xpYi91aS90b2FzdCI7CgppbnRlcmZhY2UgUHJvcHMgewogIC8qKiBTZWx1cnVoIHRyYW5zYWtzaSB5YW5nIHRlcnNpbXBhbi4gKi8KICBzZW11YTogVHJhbnNhY3Rpb25bXTsKICAvKiogVHJhbnNha3NpIHlhbmcgc2VkYW5nIHRhbXBpbCBkaSBkYWZ0YXIgKHN1ZGFoIGtlbmEgZmlsdGVyKS4gKi8KICB0YW1waWw6IFRyYW5zYWN0aW9uW107CiAgb25Jc2lDb250b2g6ICgpID0+IFByb21pc2U8dm9pZD47CiAgb25Lb3NvbmdrYW46ICgpID0+IFByb21pc2U8dm9pZD47CiAgb25QdWxpaGthbjogKGRhdGE6IFRyYW5zYWN0aW9uW10pID0+IFByb21pc2U8Ym9vbGVhbj47Cn0KCmNvbnN0IE9QU0lfQ0FLVVBBTjogeyBuaWxhaTogQ2FrdXBhbkVrc3BvcjsgbGFiZWw6IHN0cmluZyB9W10gPSBbCiAgeyBuaWxhaTogImdhYnVuZ2FuIiwgbGFiZWw6ICJLZWR1YW55YSIgfSwKICB7IG5pbGFpOiAiYmlzbmlzIiwgbGFiZWw6ICJCaXNuaXMiIH0sCiAgeyBuaWxhaTogInByaWJhZGkiLCBsYWJlbDogIlByaWJhZGkiIH0sCl07Cgpjb25zdCBLRVRFUkFOR0FOOiBSZWNvcmQ8Q2FrdXBhbkVrc3Bvciwgc3RyaW5nPiA9IHsKICBnYWJ1bmdhbjogIkV4Y2VsOiBzYXR1IGJlcmthcyBkZW5nYW4gc2hlZXQgVHJhbnNha3NpIChnYWJ1bmdhbikgcGx1cyBzaGVldCB0ZXJwaXNhaCBCaXNuaXMgZGFuIFByaWJhZGkuIiwKICBiaXNuaXM6ICJFeGNlbCBkYW4gQ1NWIGhhbnlhIG1lbXVhdCB0cmFuc2Frc2kgYnVrdSBCaXNuaXMuIiwKICBwcmliYWRpOiAiRXhjZWwgZGFuIENTViBoYW55YSBtZW11YXQgdHJhbnNha3NpIGJ1a3UgUHJpYmFkaS4iLAp9OwoKZXhwb3J0IGRlZmF1bHQgZnVuY3Rpb24gRXhwb3J0UGFuZWwoewogIHNlbXVhLAogIHRhbXBpbCwKICBvbklzaUNvbnRvaCwKICBvbktvc29uZ2thbiwKICBvblB1bGloa2FuLAp9OiBQcm9wcykgewogIGNvbnN0IHsgcGVzYW4gfSA9IHVzZVRvYXN0KCk7CiAgY29uc3QgW3NlZGFuZ0Vrc3Bvciwgc2V0U2VkYW5nRWtzcG9yXSA9IHVzZVN0YXRlPCJ4bHN4IiB8ICJjc3YiIHwgImpzb24iIHwgbnVsbD4obnVsbCk7CiAgY29uc3QgW2Nha3VwYW4sIHNldENha3VwYW5dID0gdXNlU3RhdGU8Q2FrdXBhbkVrc3Bvcj4oImdhYnVuZ2FuIik7CiAgY29uc3QgW2hhbnlhVGFtcGlsLCBzZXRIYW55YVRhbXBpbF0gPSB1c2VTdGF0ZShmYWxzZSk7CiAgY29uc3QgW2tvbmZpcm1hc2lIYXB1cywgc2V0S29uZmlybWFzaUhhcHVzXSA9IHVzZVN0YXRlKGZhbHNlKTsKICBjb25zdCBbdGVyYWtoaXIsIHNldFRlcmFraGlyXSA9IHVzZVN0YXRlPHN0cmluZyB8IG51bGw+KG51bGwpOwogIGNvbnN0IGJlcmthc1JlZiA9IHVzZVJlZjxIVE1MSW5wdXRFbGVtZW50IHwgbnVsbD4obnVsbCk7CgogIC8vIERhc2FyIGVrc3Bvcjogc2VsdXJ1aCBkYXRhLCBhdGF1IGhhbnlhIHlhbmcgc2VkYW5nIHRhbXBpbCBkaSBkYWZ0YXIuCiAgY29uc3QgZGFzYXIgPSBoYW55YVRhbXBpbCA/IHRhbXBpbCA6IHNlbXVhOwogIC8vIEJ1a3UgeWFuZyBkaXBpbGloIG1lbnlhcmluZyBkYXNhciBpdHUgKG1pcy4gIlByaWJhZGkiIHNhamEpLgogIGNvbnN0IHRyYW5zYWN0aW9ucyA9IHNhcmluZ0Nha3VwYW4oZGFzYXIsIGNha3VwYW4pOwogIGNvbnN0IGtvc29uZyA9IHRyYW5zYWN0aW9ucy5sZW5ndGggPT09IDA7CgogIGNvbnN0IGp1bWxhaEJ1a3UgPSAoYnVrdTogQm9vaykgPT4gZGFzYXIuZmlsdGVyKCh0eCkgPT4gdHguYm9vayA9PT0gYnVrdSkubGVuZ3RoOwoKICBhc3luYyBmdW5jdGlvbiBla3Nwb3JFeGNlbCgpIHsKICAgIGlmIChrb3NvbmcpIHJldHVybjsKICAgIHNldFNlZGFuZ0Vrc3BvcigieGxzeCIpOwogICAgY29uc3QgbmFtYSA9IG5hbWFCZXJrYXMoInhsc3giLCBjYWt1cGFuKTsKICAgIHRyeSB7CiAgICAgIGF3YWl0IHVuZHVoWGxzeCh0cmFuc2FjdGlvbnMsIGNha3VwYW4pOwogICAgICBzZXRUZXJha2hpcihuYW1hKTsKICAgICAgcGVzYW4oIkV4Y2VsIGRpYnVhdCIsIHsKICAgICAgICBuYWRhOiAic3Vrc2VzIiwKICAgICAgICBkZXRhaWw6IGAke3RyYW5zYWN0aW9ucy5sZW5ndGh9IHRyYW5zYWtzaSAke0NBS1VQQU5fTEFCRUxbY2FrdXBhbl19YCwKICAgICAgfSk7CiAgICB9IGNhdGNoIHsKICAgICAgcGVzYW4oIkdhZ2FsIG1lbWJ1YXQgZmlsZSBFeGNlbCIsIHsgbmFkYTogImJhaGF5YSIgfSk7CiAgICB9IGZpbmFsbHkgewogICAgICBzZXRTZWRhbmdFa3Nwb3IobnVsbCk7CiAgICB9CiAgfQoKICBmdW5jdGlvbiBla3Nwb3JDc3YoKSB7CiAgICBpZiAoa29zb25nKSByZXR1cm47CiAgICBzZXRTZWRhbmdFa3Nwb3IoImNzdiIpOwogICAgY29uc3QgbmFtYSA9IG5hbWFCZXJrYXMoImNzdiIsIGNha3VwYW4pOwogICAgdHJ5IHsKICAgICAgdW5kdWhDc3YodHJhbnNhY3Rpb25zLCBjYWt1cGFuKTsKICAgICAgc2V0VGVyYWtoaXIobmFtYSk7CiAgICAgIHBlc2FuKCJDU1YgZGlidWF0IiwgewogICAgICAgIG5hZGE6ICJzdWtzZXMiLAogICAgICAgIGRldGFpbDogYCR7dHJhbnNhY3Rpb25zLmxlbmd0aH0gdHJhbnNha3NpICR7Q0FLVVBBTl9MQUJFTFtjYWt1cGFuXX1gLAogICAgICB9KTsKICAgIH0gY2F0Y2ggewogICAgICBwZXNhbigiR2FnYWwgbWVtYnVhdCBmaWxlIENTViIsIHsgbmFkYTogImJhaGF5YSIgfSk7CiAgICB9IGZpbmFsbHkgewogICAgICBzZXRTZWRhbmdFa3Nwb3IobnVsbCk7CiAgICB9CiAgfQoKICBmdW5jdGlvbiBla3Nwb3JDYWRhbmdhbigpIHsKICAgIGlmIChrb3NvbmcpIHJldHVybjsKICAgIHNldFNlZGFuZ0Vrc3BvcigianNvbiIpOwogICAgY29uc3QgbmFtYSA9IG5hbWFCZXJrYXMoImpzb24iLCAiZ2FidW5nYW4iKTsKICAgIHRyeSB7CiAgICAgIHVuZHVoQ2FkYW5nYW5Kc29uKHNlbXVhKTsKICAgICAgc2V0VGVyYWtoaXIobmFtYSk7CiAgICAgIHBlc2FuKCJDYWRhbmdhbiAuanNvbiBkaWJ1YXQiLCB7IG5hZGE6ICJpbmZvIiwgZGV0YWlsOiAiYmlzbmlzICsgcHJpYmFkaSIgfSk7CiAgICB9IGNhdGNoIHsKICAgICAgcGVzYW4oIkdhZ2FsIG1lbWJ1YXQgY2FkYW5nYW4iLCB7IG5hZGE6ICJiYWhheWEiIH0pOwogICAgfSBmaW5hbGx5IHsKICAgICAgc2V0U2VkYW5nRWtzcG9yKG51bGwpOwogICAgfQogIH0KCiAgYXN5bmMgZnVuY3Rpb24gcHVsaWhrYW4oYmVya2FzOiBGaWxlKSB7CiAgICB0cnkgewogICAgICBjb25zdCB0ZWtzID0gYXdhaXQgYmVya2FzLnRleHQoKTsKICAgICAgY29uc3QgZGl1cmFpOiB1bmtub3duID0gSlNPTi5wYXJzZSh0ZWtzKTsKICAgICAgY29uc3Qga2FuZGlkYXQgPQogICAgICAgIGRpdXJhaSAmJiB0eXBlb2YgZGl1cmFpID09PSAib2JqZWN0IiAmJiAhQXJyYXkuaXNBcnJheShkaXVyYWkpCiAgICAgICAgICA/IChkaXVyYWkgYXMgeyB0cmFuc2Frc2k/OiB1bmtub3duIH0pLnRyYW5zYWtzaQogICAgICAgICAgOiBkaXVyYWk7CiAgICAgIGNvbnN0IGRhdGEgPSBub3JtYWxrYW5EYWZ0YXIoa2FuZGlkYXQpOwogICAgICBpZiAoZGF0YS5sZW5ndGggPT09IDApIHsKICAgICAgICBwZXNhbigiQmVya2FzIHRpZGFrIGJlcmlzaSB0cmFuc2Frc2kgeWFuZyBiaXNhIGRpYmFjYSIsIHsgbmFkYTogInBlcmluZ2F0YW4iIH0pOwogICAgICAgIHJldHVybjsKICAgICAgfQogICAgICBjb25zdCBiZXJoYXNpbCA9IGF3YWl0IG9uUHVsaWhrYW4oZGF0YSk7CiAgICAgIHBlc2FuKGJlcmhhc2lsID8gIkRhdGEgZGlwdWxpaGthbiIgOiAiR2FnYWwgbWVtdWxpaGthbiBkYXRhIiwgewogICAgICAgIG5hZGE6IGJlcmhhc2lsID8gInN1a3NlcyIgOiAiYmFoYXlhIiwKICAgICAgICBkZXRhaWw6IGJlcmhhc2lsID8gYCR7ZGF0YS5sZW5ndGh9IHRyYW5zYWtzaWAgOiB1bmRlZmluZWQsCiAgICAgIH0pOwogICAgfSBjYXRjaCB7CiAgICAgIHBlc2FuKCJCZXJrYXMgY2FkYW5nYW4gdGlkYWsgYmlzYSBkaWJhY2EiLCB7IG5hZGE6ICJiYWhheWEiIH0pOwogICAgfQogIH0KCiAgY29uc3QgYnVrdUxhaW4gPSBjYWt1cGFuID09PSAiZ2FidW5nYW4iID8gbnVsbCA6IEJPT0tTLmZpbmQoKGl0ZW0pID0+IGl0ZW0gIT09IGNha3VwYW4pID8/IG51bGw7CiAgY29uc3QganVtbGFoTGFpbiA9IGJ1a3VMYWluID8ganVtbGFoQnVrdShidWt1TGFpbikgOiAwOwoKICByZXR1cm4gKAogICAgPHNlY3Rpb24gY2xhc3NOYW1lPSJrYXJ0dSBwLTQiPgogICAgICA8aDIgY2xhc3NOYW1lPSJ0ZXh0LXNtIGZvbnQtc2VtaWJvbGQgdHJhY2tpbmctdGlnaHQiPkVrc3BvciAmYW1wOyBkYXRhPC9oMj4KICAgICAgPHAgY2xhc3NOYW1lPSJtdC0xIHRleHQtWzExcHhdIHRla3MtbGVtYnV0Ij4KICAgICAgICB7a29zb25nCiAgICAgICAgICA/IGBCZWx1bSBhZGEgdHJhbnNha3NpICR7Q0FLVVBBTl9MQUJFTFtjYWt1cGFuXX0gdW50dWsgZGlla3Nwb3IgcGFkYSBwaWxpaGFuIGluaS5gCiAgICAgICAgICA6IGAke3RyYW5zYWN0aW9ucy5sZW5ndGh9IHRyYW5zYWtzaSAke0NBS1VQQU5fTEFCRUxbY2FrdXBhbl19IHNpYXAgZGlla3Nwb3IgKCR7cmVudGFuZ1RhbmdnYWwodHJhbnNhY3Rpb25zKX0pLmB9CiAgICAgIDwvcD4KCiAgICAgIDxkaXYgY2xhc3NOYW1lPSJtdC0zIj4KICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImxhYmVsLWtlY2lsIj5CdWt1IHlhbmcgZGlla3Nwb3I8L3NwYW4+CiAgICAgICAgPGRpdgogICAgICAgICAgY2xhc3NOYW1lPSJtdC0xLjUgZmxleCBnYXAtMSByb3VuZGVkLXhsIGJvcmRlciBwLTEiCiAgICAgICAgICBzdHlsZT17eyBib3JkZXJDb2xvcjogInZhcigtLWJvcmRlcikiLCBiYWNrZ3JvdW5kOiAidmFyKC0tc3VyZmFjZS0yKSIgfX0KICAgICAgICA+CiAgICAgICAgICB7T1BTSV9DQUtVUEFOLm1hcCgoaXRlbSkgPT4gewogICAgICAgICAgICBjb25zdCBha3RpZiA9IGl0ZW0ubmlsYWkgPT09IGNha3VwYW47CiAgICAgICAgICAgIHJldHVybiAoCiAgICAgICAgICAgICAgPGJ1dHRvbgogICAgICAgICAgICAgICAga2V5PXtpdGVtLm5pbGFpfQogICAgICAgICAgICAgICAgdHlwZT0iYnV0dG9uIgogICAgICAgICAgICAgICAgb25DbGljaz17KCkgPT4gc2V0Q2FrdXBhbihpdGVtLm5pbGFpKX0KICAgICAgICAgICAgICAgIGNsYXNzTmFtZT0iZmxleC0xIHJvdW5kZWQtbGcgcHgtMiBweS0xLjUgdGV4dC1bMTFweF0gZm9udC1zZW1pYm9sZCB0cmFuc2l0aW9uIgogICAgICAgICAgICAgICAgc3R5bGU9ewogICAgICAgICAgICAgICAgICBha3RpZgogICAgICAgICAgICAgICAgICAgID8geyBiYWNrZ3JvdW5kOiAidmFyKC0tdGV4dCkiLCBjb2xvcjogInZhcigtLWJnKSIgfQogICAgICAgICAgICAgICAgICAgIDogeyBjb2xvcjogInZhcigtLXRleHQtbGVtYnV0KSIgfQogICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgYXJpYS1wcmVzc2VkPXtha3RpZn0KICAgICAgICAgICAgICA+CiAgICAgICAgICAgICAgICB7aXRlbS5sYWJlbH0KICAgICAgICAgICAgICA8L2J1dHRvbj4KICAgICAgICAgICAgKTsKICAgICAgICAgIH0pfQogICAgICAgIDwvZGl2PgogICAgICAgIDxwIGNsYXNzTmFtZT0ibXQtMS41IHRleHQtWzExcHhdIHRla3MtbGVtYnV0Ij57S0VURVJBTkdBTltjYWt1cGFuXX08L3A+CiAgICAgICAge2J1a3VMYWluICYmIGp1bWxhaExhaW4gPiAwID8gKAogICAgICAgICAgPHAgY2xhc3NOYW1lPSJtdC0xIHRleHQtWzExcHhdIHRla3MtbXV0ZWQiPgogICAgICAgICAgICBCdWt1IHtCT09LX0xBQkVMW2J1a3VMYWluXX0gKHtqdW1sYWhMYWlufSB0cmFuc2Frc2kpIHRpZGFrIGlrdXQgZGlla3Nwb3IuCiAgICAgICAgICA8L3A+CiAgICAgICAgKSA6IG51bGx9CiAgICAgIDwvZGl2PgoKICAgICAgPGxhYmVsIGNsYXNzTmFtZT0ibXQtMyBmbGV4IGl0ZW1zLXN0YXJ0IGdhcC0yIHRleHQtWzExcHhdIHRla3MtbGVtYnV0Ij4KICAgICAgICA8aW5wdXQKICAgICAgICAgIHR5cGU9ImNoZWNrYm94IgogICAgICAgICAgY2hlY2tlZD17aGFueWFUYW1waWx9CiAgICAgICAgICBvbkNoYW5nZT17KGV2ZW50KSA9PiBzZXRIYW55YVRhbXBpbChldmVudC50YXJnZXQuY2hlY2tlZCl9CiAgICAgICAgICBjbGFzc05hbWU9Im10LTAuNSBoLTMuNSB3LTMuNSByb3VuZGVkIgogICAgICAgIC8+CiAgICAgICAgPHNwYW4+CiAgICAgICAgICBIYW55YSBla3Nwb3IgeWFuZyBzZWRhbmcgdGFtcGlsIGRpIGRhZnRhciAoe3RhbXBpbC5sZW5ndGh9IGRhcmkge3NlbXVhLmxlbmd0aH0gdHJhbnNha3NpKSwKICAgICAgICAgIGxhbHUgZGlzYXJpbmcgbGFnaSBzZXN1YWkgcGlsaWhhbiBidWt1IGRpIGF0YXMKICAgICAgICA8L3NwYW4+CiAgICAgIDwvbGFiZWw+CgogICAgICA8ZGl2IGNsYXNzTmFtZT0ibXQtMyBzcGFjZS15LTIiPgogICAgICAgIDxidXR0b24KICAgICAgICAgIHR5cGU9ImJ1dHRvbiIKICAgICAgICAgIG9uQ2xpY2s9e2Vrc3BvckV4Y2VsfQogICAgICAgICAgZGlzYWJsZWQ9e2tvc29uZyB8fCBzZWRhbmdFa3Nwb3IgIT09IG51bGx9CiAgICAgICAgICBjbGFzc05hbWU9InRvbWJvbC11dGFtYSB3LWZ1bGwiCiAgICAgICAgPgogICAgICAgICAge3NlZGFuZ0Vrc3BvciA9PT0gInhsc3giID8gIk1lbnlpYXBrYW7igKYiIDogIkVrc3BvciBFeGNlbCAoLnhsc3gpIn0KICAgICAgICA8L2J1dHRvbj4KICAgICAgICA8YnV0dG9uCiAgICAgICAgICB0eXBlPSJidXR0b24iCiAgICAgICAgICBvbkNsaWNrPXtla3Nwb3JDc3Z9CiAgICAgICAgICBkaXNhYmxlZD17a29zb25nIHx8IHNlZGFuZ0Vrc3BvciAhPT0gbnVsbH0KICAgICAgICAgIGNsYXNzTmFtZT0idG9tYm9sLWdhcmlzIHctZnVsbCIKICAgICAgICA+CiAgICAgICAgICB7c2VkYW5nRWtzcG9yID09PSAiY3N2IiA/ICJNZW55aWFwa2Fu4oCmIiA6ICJFa3Nwb3IgQ1NWIChjYWRhbmdhbikifQogICAgICAgIDwvYnV0dG9uPgogICAgICAgIDxidXR0b24KICAgICAgICAgIHR5cGU9ImJ1dHRvbiIKICAgICAgICAgIG9uQ2xpY2s9e2Vrc3BvckNhZGFuZ2FufQogICAgICAgICAgZGlzYWJsZWQ9e3NlZGFuZ0Vrc3BvciAhPT0gbnVsbH0KICAgICAgICAgIGNsYXNzTmFtZT0idG9tYm9sLWdhcmlzIHctZnVsbCIKICAgICAgICA+CiAgICAgICAgICB7c2VkYW5nRWtzcG9yID09PSAianNvbiIgPyAiTWVueWlhcGthbuKApiIgOiAiQ2FkYW5nYW4gLmpzb24gKHNlbXVhIGJ1a3UpIn0KICAgICAgICA8L2J1dHRvbj4KICAgICAgICA8cCBjbGFzc05hbWU9InRleHQtWzExcHhdIHRla3MtbXV0ZWQiPgogICAgICAgICAgQ2FkYW5nYW4gPHNwYW4gY2xhc3NOYW1lPSJhbmdrYSI+Lmpzb248L3NwYW4+IHNlbGFsdSBtZW11YXQga2VkdWEgYnVrdSwga2FyZW5hIGRpcGFrYWkKICAgICAgICAgIHVudHVrIG1lbXVsaWhrYW4gc2VsdXJ1aCBkYXRhLiBVbnR1ayBiZXJrYXMgcGVyIGJ1a3UsIHBha2FpIEV4Y2VsIGF0YXUgQ1NWLgogICAgICAgIDwvcD4KICAgICAgICB7dGVyYWtoaXIgPyAoCiAgICAgICAgICA8cCBjbGFzc05hbWU9InRleHQtWzExcHhdIHRla3MtbGVtYnV0Ij4KICAgICAgICAgICAgVGVyYWtoaXIgZGlla3Nwb3I6IDxzcGFuIGNsYXNzTmFtZT0iYW5na2EiPnt0ZXJha2hpcn08L3NwYW4+CiAgICAgICAgICA8L3A+CiAgICAgICAgKSA6IG51bGx9CiAgICAgIDwvZGl2PgoKICAgICAgPGRpdiBjbGFzc05hbWU9Im10LTQgYm9yZGVyLXQgcHQtMyIgc3R5bGU9e3sgYm9yZGVyQ29sb3I6ICJ2YXIoLS1ib3JkZXIpIiB9fT4KICAgICAgICA8cCBjbGFzc05hbWU9InRleHQtWzExcHhdIHRla3MtbGVtYnV0Ij4KICAgICAgICAgIERhdGEgaGFueWEgYWRhIGRpIGJyb3dzZXIgaW5pLiBSdXRpbiBla3Nwb3IgY2FkYW5nYW4sIGFwYWxhZ2kgc2ViZWx1bSBtZW5nZ2FudGkgYnJvd3NlcgogICAgICAgICAgYXRhdSBtZW5naGFwdXMgZGF0YSBzaXR1cy4KICAgICAgICA8L3A+CiAgICAgICAgPGRpdiBjbGFzc05hbWU9Im10LTIgZmxleCBmbGV4LXdyYXAgZ2FwLTIiPgogICAgICAgICAgPGJ1dHRvbiB0eXBlPSJidXR0b24iIGNsYXNzTmFtZT0idG9tYm9sLWhhbHVzIiBvbkNsaWNrPXsoKSA9PiB2b2lkIG9uSXNpQ29udG9oKCl9PgogICAgICAgICAgICBJc2kgY29udG9oIGRhdGEKICAgICAgICAgIDwvYnV0dG9uPgogICAgICAgICAgPGJ1dHRvbiB0eXBlPSJidXR0b24iIGNsYXNzTmFtZT0idG9tYm9sLWhhbHVzIiBvbkNsaWNrPXsoKSA9PiBiZXJrYXNSZWYuY3VycmVudD8uY2xpY2soKX0+CiAgICAgICAgICAgIFB1bGloa2FuIGRhcmkgLmpzb24KICAgICAgICAgIDwvYnV0dG9uPgogICAgICAgICAgPGJ1dHRvbgogICAgICAgICAgICB0eXBlPSJidXR0b24iCiAgICAgICAgICAgIGNsYXNzTmFtZT0idG9tYm9sLWhhbHVzIgogICAgICAgICAgICBzdHlsZT17eyBiYWNrZ3JvdW5kOiAidmFyKC0ta2VsdWFyLWxlbWJ1dCkiLCBjb2xvcjogInZhcigtLWtlbHVhcikiIH19CiAgICAgICAgICAgIG9uQ2xpY2s9eygpID0+IHNldEtvbmZpcm1hc2lIYXB1cyh0cnVlKX0KICAgICAgICAgID4KICAgICAgICAgICAgSGFwdXMgc2VtdWEgZGF0YQogICAgICAgICAgPC9idXR0b24+CiAgICAgICAgPC9kaXY+CgogICAgICAgIHtrb25maXJtYXNpSGFwdXMgPyAoCiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ia2FydHUtbHVuYWsgbXQtMiBzcGFjZS15LTIgcC0zIj4KICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJ0ZXh0LVsxMXB4XSIgc3R5bGU9e3sgY29sb3I6ICJ2YXIoLS1rZWx1YXIpIiB9fT4KICAgICAgICAgICAgICBTZW11YSBjYXRhdGFuIGxva2FsIGRpIGJyb3dzZXIgaW5pIGFrYW4gZGloYXB1cyBkYW4gdGlkYWsgYmlzYSBkaWtlbWJhbGlrYW4uCiAgICAgICAgICAgIDwvcD4KICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImZsZXggZ2FwLTIiPgogICAgICAgICAgICAgIDxidXR0b24KICAgICAgICAgICAgICAgIHR5cGU9ImJ1dHRvbiIKICAgICAgICAgICAgICAgIGNsYXNzTmFtZT0idG9tYm9sLXV0YW1hIGZsZXgtMSIKICAgICAgICAgICAgICAgIHN0eWxlPXt7IGJhY2tncm91bmQ6ICJ2YXIoLS1rZWx1YXIpIiwgY29sb3I6ICIjZmZmIiB9fQogICAgICAgICAgICAgICAgb25DbGljaz17KCkgPT4gewogICAgICAgICAgICAgICAgICB2b2lkIG9uS29zb25na2FuKCkudGhlbigoKSA9PiB7CiAgICAgICAgICAgICAgICAgICAgc2V0S29uZmlybWFzaUhhcHVzKGZhbHNlKTsKICAgICAgICAgICAgICAgICAgICBwZXNhbigiU2VtdWEgZGF0YSBsb2thbCBkaWhhcHVzIiwgeyBuYWRhOiAicGVyaW5nYXRhbiIgfSk7CiAgICAgICAgICAgICAgICAgIH0pOwogICAgICAgICAgICAgICAgfX0KICAgICAgICAgICAgICA+CiAgICAgICAgICAgICAgICBZYSwgaGFwdXMKICAgICAgICAgICAgICA8L2J1dHRvbj4KICAgICAgICAgICAgICA8YnV0dG9uIHR5cGU9ImJ1dHRvbiIgY2xhc3NOYW1lPSJ0b21ib2wtZ2FyaXMiIG9uQ2xpY2s9eygpID0+IHNldEtvbmZpcm1hc2lIYXB1cyhmYWxzZSl9PgogICAgICAgICAgICAgICAgQmF0YWwKICAgICAgICAgICAgICA8L2J1dHRvbj4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICA8L2Rpdj4KICAgICAgICApIDogbnVsbH0KICAgICAgPC9kaXY+CgogICAgICA8aW5wdXQKICAgICAgICByZWY9e2Jlcmthc1JlZn0KICAgICAgICB0eXBlPSJmaWxlIgogICAgICAgIGFjY2VwdD0iYXBwbGljYXRpb24vanNvbiwuanNvbiIKICAgICAgICBjbGFzc05hbWU9ImhpZGRlbiIKICAgICAgICBvbkNoYW5nZT17KGV2ZW50KSA9PiB7CiAgICAgICAgICBjb25zdCBiZXJrYXMgPSBldmVudC50YXJnZXQuZmlsZXM/LlswXTsKICAgICAgICAgIGlmIChiZXJrYXMpIHZvaWQgcHVsaWhrYW4oYmVya2FzKTsKICAgICAgICAgIGV2ZW50LnRhcmdldC52YWx1ZSA9ICIiOwogICAgICAgIH19CiAgICAgIC8+CiAgICA8L3NlY3Rpb24+CiAgKTsKfQo=
+"use client";
+
+import { useRef, useState } from "react";
+import type { Book, Transaction } from "@/lib/types";
+import { BOOKS, BOOK_LABEL } from "@/lib/types";
+import {
+  CAKUPAN_LABEL,
+  namaBerkas,
+  rentangTanggal,
+  saringCakupan,
+  unduhCadanganJson,
+  unduhCsv,
+  unduhXlsx,
+  type CakupanEkspor,
+} from "@/lib/export/exporters";
+import { normalkanDaftar } from "@/lib/storage/localStore";
+import { useToast } from "@/lib/ui/toast";
+
+interface Props {
+  /** Seluruh transaksi yang tersimpan. */
+  semua: Transaction[];
+  /** Transaksi yang sedang tampil di daftar (sudah kena filter). */
+  tampil: Transaction[];
+  onIsiContoh: () => Promise<void>;
+  onKosongkan: () => Promise<void>;
+  onPulihkan: (data: Transaction[]) => Promise<boolean>;
+}
+
+const OPSI_CAKUPAN: { nilai: CakupanEkspor; label: string }[] = [
+  { nilai: "gabungan", label: "Keduanya" },
+  { nilai: "bisnis", label: "Bisnis" },
+  { nilai: "pribadi", label: "Pribadi" },
+];
+
+const KETERANGAN: Record<CakupanEkspor, string> = {
+  gabungan: "Excel: satu berkas dengan sheet Transaksi (gabungan) plus sheet terpisah Bisnis dan Pribadi.",
+  bisnis: "Excel dan CSV hanya memuat transaksi buku Bisnis.",
+  pribadi: "Excel dan CSV hanya memuat transaksi buku Pribadi.",
+};
+
+export default function ExportPanel({
+  semua,
+  tampil,
+  onIsiContoh,
+  onKosongkan,
+  onPulihkan,
+}: Props) {
+  const { pesan } = useToast();
+  const [sedangEkspor, setSedangEkspor] = useState<"xlsx" | "csv" | "json" | null>(null);
+  const [cakupan, setCakupan] = useState<CakupanEkspor>("gabungan");
+  const [hanyaTampil, setHanyaTampil] = useState(false);
+  const [konfirmasiHapus, setKonfirmasiHapus] = useState(false);
+  const [terakhir, setTerakhir] = useState<string | null>(null);
+  const berkasRef = useRef<HTMLInputElement | null>(null);
+
+  // Dasar ekspor: seluruh data, atau hanya yang sedang tampil di daftar.
+  const dasar = hanyaTampil ? tampil : semua;
+  // Buku yang dipilih menyaring dasar itu (mis. "Pribadi" saja).
+  const transactions = saringCakupan(dasar, cakupan);
+  const kosong = transactions.length === 0;
+
+  const jumlahBuku = (buku: Book) => dasar.filter((tx) => tx.book === buku).length;
+
+  async function eksporExcel() {
+    if (kosong) return;
+    setSedangEkspor("xlsx");
+    const nama = namaBerkas("xlsx", cakupan);
+    try {
+      await unduhXlsx(transactions, cakupan);
+      setTerakhir(nama);
+      pesan("Excel dibuat", {
+        nada: "sukses",
+        detail: `${transactions.length} transaksi ${CAKUPAN_LABEL[cakupan]}`,
+      });
+    } catch {
+      pesan("Gagal membuat file Excel", { nada: "bahaya" });
+    } finally {
+      setSedangEkspor(null);
+    }
+  }
+
+  function eksporCsv() {
+    if (kosong) return;
+    setSedangEkspor("csv");
+    const nama = namaBerkas("csv", cakupan);
+    try {
+      unduhCsv(transactions, cakupan);
+      setTerakhir(nama);
+      pesan("CSV dibuat", {
+        nada: "sukses",
+        detail: `${transactions.length} transaksi ${CAKUPAN_LABEL[cakupan]}`,
+      });
+    } catch {
+      pesan("Gagal membuat file CSV", { nada: "bahaya" });
+    } finally {
+      setSedangEkspor(null);
+    }
+  }
+
+  function eksporCadangan() {
+    if (kosong) return;
+    setSedangEkspor("json");
+    const nama = namaBerkas("json", "gabungan");
+    try {
+      unduhCadanganJson(semua);
+      setTerakhir(nama);
+      pesan("Cadangan .json dibuat", { nada: "info", detail: "bisnis + pribadi" });
+    } catch {
+      pesan("Gagal membuat cadangan", { nada: "bahaya" });
+    } finally {
+      setSedangEkspor(null);
+    }
+  }
+
+  async function pulihkan(berkas: File) {
+    try {
+      const teks = await berkas.text();
+      const diurai: unknown = JSON.parse(teks);
+      const kandidat =
+        diurai && typeof diurai === "object" && !Array.isArray(diurai)
+          ? (diurai as { transaksi?: unknown }).transaksi
+          : diurai;
+      const data = normalkanDaftar(kandidat);
+      if (data.length === 0) {
+        pesan("Berkas tidak berisi transaksi yang bisa dibaca", { nada: "peringatan" });
+        return;
+      }
+      const berhasil = await onPulihkan(data);
+      pesan(berhasil ? "Data dipulihkan" : "Gagal memulihkan data", {
+        nada: berhasil ? "sukses" : "bahaya",
+        detail: berhasil ? `${data.length} transaksi` : undefined,
+      });
+    } catch {
+      pesan("Berkas cadangan tidak bisa dibaca", { nada: "bahaya" });
+    }
+  }
+
+  const bukuLain = cakupan === "gabungan" ? null : BOOKS.find((item) => item !== cakupan) ?? null;
+  const jumlahLain = bukuLain ? jumlahBuku(bukuLain) : 0;
+
+  return (
+    <section className="kartu p-4">
+      <h2 className="text-sm font-semibold tracking-tight">Ekspor &amp; data</h2>
+      <p className="mt-1 text-[11px] teks-lembut">
+        {kosong
+          ? `Belum ada transaksi ${CAKUPAN_LABEL[cakupan]} untuk diekspor pada pilihan ini.`
+          : `${transactions.length} transaksi ${CAKUPAN_LABEL[cakupan]} siap diekspor (${rentangTanggal(transactions)}).`}
+      </p>
+
+      <div className="mt-3">
+        <span className="label-kecil">Buku yang diekspor</span>
+        <div
+          className="mt-1.5 flex gap-1 rounded-xl border p-1"
+          style={{ borderColor: "var(--border)", background: "var(--surface-2)" }}
+        >
+          {OPSI_CAKUPAN.map((item) => {
+            const aktif = item.nilai === cakupan;
+            return (
+              <button
+                key={item.nilai}
+                type="button"
+                onClick={() => setCakupan(item.nilai)}
+                className="flex-1 rounded-lg px-2 py-1.5 text-[11px] font-semibold transition"
+                style={
+                  aktif
+                    ? { background: "var(--text)", color: "var(--bg)" }
+                    : { color: "var(--text-lembut)" }
+                }
+                aria-pressed={aktif}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+        <p className="mt-1.5 text-[11px] teks-lembut">{KETERANGAN[cakupan]}</p>
+        {bukuLain && jumlahLain > 0 ? (
+          <p className="mt-1 text-[11px] teks-muted">
+            Buku {BOOK_LABEL[bukuLain]} ({jumlahLain} transaksi) tidak ikut diekspor.
+          </p>
+        ) : null}
+      </div>
+
+      <label className="mt-3 flex items-start gap-2 text-[11px] teks-lembut">
+        <input
+          type="checkbox"
+          checked={hanyaTampil}
+          onChange={(event) => setHanyaTampil(event.target.checked)}
+          className="mt-0.5 h-3.5 w-3.5 rounded"
+        />
+        <span>
+          Hanya ekspor yang sedang tampil di daftar ({tampil.length} dari {semua.length} transaksi),
+          lalu disaring lagi sesuai pilihan buku di atas
+        </span>
+      </label>
+
+      <div className="mt-3 space-y-2">
+        <button
+          type="button"
+          onClick={eksporExcel}
+          disabled={kosong || sedangEkspor !== null}
+          className="tombol-utama w-full"
+        >
+          {sedangEkspor === "xlsx" ? "Menyiapkan…" : "Ekspor Excel (.xlsx)"}
+        </button>
+        <button
+          type="button"
+          onClick={eksporCsv}
+          disabled={kosong || sedangEkspor !== null}
+          className="tombol-garis w-full"
+        >
+          {sedangEkspor === "csv" ? "Menyiapkan…" : "Ekspor CSV (cadangan)"}
+        </button>
+        <button
+          type="button"
+          onClick={eksporCadangan}
+          disabled={sedangEkspor !== null}
+          className="tombol-garis w-full"
+        >
+          {sedangEkspor === "json" ? "Menyiapkan…" : "Cadangan .json (semua buku)"}
+        </button>
+        <p className="text-[11px] teks-muted">
+          Cadangan <span className="angka">.json</span> selalu memuat kedua buku, karena dipakai
+          untuk memulihkan seluruh data. Untuk berkas per buku, pakai Excel atau CSV.
+        </p>
+        {terakhir ? (
+          <p className="text-[11px] teks-lembut">
+            Terakhir diekspor: <span className="angka">{terakhir}</span>
+          </p>
+        ) : null}
+      </div>
+
+      <div className="mt-4 border-t pt-3" style={{ borderColor: "var(--border)" }}>
+        <p className="text-[11px] teks-lembut">
+          Data hanya ada di browser ini. Rutin ekspor cadangan, apalagi sebelum mengganti browser
+          atau menghapus data situs.
+        </p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          <button type="button" className="tombol-halus" onClick={() => void onIsiContoh()}>
+            Isi contoh data
+          </button>
+          <button type="button" className="tombol-halus" onClick={() => berkasRef.current?.click()}>
+            Pulihkan dari .json
+          </button>
+          <button
+            type="button"
+            className="tombol-halus"
+            style={{ background: "var(--keluar-lembut)", color: "var(--keluar)" }}
+            onClick={() => setKonfirmasiHapus(true)}
+          >
+            Hapus semua data
+          </button>
+        </div>
+
+        {konfirmasiHapus ? (
+          <div className="kartu-lunak mt-2 space-y-2 p-3">
+            <p className="text-[11px]" style={{ color: "var(--keluar)" }}>
+              Semua catatan lokal di browser ini akan dihapus dan tidak bisa dikembalikan.
+            </p>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                className="tombol-utama flex-1"
+                style={{ background: "var(--keluar)", color: "#fff" }}
+                onClick={() => {
+                  void onKosongkan().then(() => {
+                    setKonfirmasiHapus(false);
+                    pesan("Semua data lokal dihapus", { nada: "peringatan" });
+                  });
+                }}
+              >
+                Ya, hapus
+              </button>
+              <button type="button" className="tombol-garis" onClick={() => setKonfirmasiHapus(false)}>
+                Batal
+              </button>
+            </div>
+          </div>
+        ) : null}
+      </div>
+
+      <input
+        ref={berkasRef}
+        type="file"
+        accept="application/json,.json"
+        className="hidden"
+        onChange={(event) => {
+          const berkas = event.target.files?.[0];
+          if (berkas) void pulihkan(berkas);
+          event.target.value = "";
+        }}
+      />
+    </section>
+  );
+}

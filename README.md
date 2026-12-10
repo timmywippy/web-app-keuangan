@@ -1,1 +1,176 @@
-IyBLZXVhbmdhbiBCaXNuaXMgJiBQcmliYWRpIChsb2NhbC1maXJzdCwgc2lhcCBHaXRIdWIgUGFnZXMpCgpDYXRhdCBrZXVhbmdhbiAqKmJpc25pcyoqIGRhbiAqKnByaWJhZGkqKiBkYWxhbSBzYXR1IHRlbXBhdC4gU2VtdWEgZGF0YSBkaXNpbXBhbiBsb2thbCBkaSBicm93c2VyICh0YW5wYQpiYWNrZW5kLCB0YW5wYSBkYXRhYmFzZSksIGRhbiBoYXNpbG55YSBiaXNhIGRpZWtzcG9yIGtlIEV4Y2VsICgueGxzeCkgYXRhdSBDU1YuCgpWZXJzaSBpbmkgYWRhbGFoIGtlbGFuanV0YW4gZGFyaSB2ZXJzaSBzYXR1IGZpbGUgSFRNTCAoYGtldWFuZ2FuLWJpc25pcy1wcmliYWRpLmh0bWxgKSBkZW5nYW4gc3RhY2sKTmV4dC5qcyArIFJlYWN0ICsgVGFpbHdpbmQgQ1NTLCBkYW4gc3VkYWggZGlzaWFwa2FuIHN1cGF5YSBiaXNhIGRpcGFzYW5nICoqb25saW5lKiogc2ViYWdhaSBzaXR1cyBzdGF0aXMKZGkgR2l0SHViIFBhZ2VzLgoKIyMgRml0dXIKCi0gKipEdWEgYnVrdSBkYWxhbSBzYXR1IGFwbGlrYXNpOioqIEJpc25pcyBkYW4gUHJpYmFkaSwgcGx1cyAqKnRvdGFsIGdhYnVuZ2FuKiouCi0gKipDUlVEIHRyYW5zYWtzaToqKiB0YW1iYWgsIHViYWgsIGhhcHVzLiBJc2k6IGJ1a3UsIHRpcGUgKG1hc3VrL2tlbHVhciksIHRhbmdnYWwsIGp1bWxhaCwga2F0ZWdvcmksIGNhdGF0YW4uCi0gKipTYWxkbyBvdG9tYXRpczoqKiB0b3RhbCBtYXN1aywgdG90YWwga2VsdWFyLCBkYW4gc2FsZG8gcGVyIGJ1a3UgKyB0b3RhbCBnYWJ1bmdhbi4KLSAqKkZpbHRlciAmIHBlbmNhcmlhbjoqKiBwZXIgYnVrdSwgcGVyIHRpcGUsIHBlciBidWxhbiwgZGFuIGthdGEga3VuY2kga2F0ZWdvcmkvY2F0YXRhbi4KLSAqKkVrc3BvciBwZXIgYnVrdToqKiBwaWxpaCAqKktlZHVhbnlhKiosICoqQmlzbmlzKiosIGF0YXUgKipQcmliYWRpKiouIEV4Y2VsIHVudHVrICJLZWR1YW55YSIgbWVuZ2hhc2lsa2FuIHNoZWV0IGBUcmFuc2Frc2lgICsgYEJpc25pc2AgKyBgUHJpYmFkaWAgKyBgUmluZ2thc2FuYCArIGBQZXIgS2F0ZWdvcmlgOyBwaWxpaGFuIHNhdHUgYnVrdSBtZW5naGFzaWxrYW4gMyBzaGVldCB5YW5nIHN1ZGFoIGRpZmlsdGVyLgotICoqRWtzcG9yIENTViAoY2FkYW5nYW4pOioqIHNhdHUgZmlsZSBkZW5nYW4ga29sb20gYEJ1a3VgLCBwZW1pc2FoIHRpdGlrLWtvbWEgKGA7YCkgc3VwYXlhIHJhcGkgZGlidWthIGRpIEV4Y2VsIGJlcmJhaGFzYSBJbmRvbmVzaWEuCi0gKipOYW1hIGJlcmthcyBpa3V0IHBpbGloYW46KiogYGtldWFuZ2FuLWdhYnVuZ2FuLTIwMjYtMTItMTAueGxzeGAsIGBrZXVhbmdhbi1iaXNuaXMtMjAyNi0xMi0xMC54bHN4YCwgYGtldWFuZ2FuLXByaWJhZGktMjAyNi0xMi0xMC5jc3ZgLiBDYWRhbmdhbiBgLmpzb25gIHNlbGFsdSBtZW11YXQga2VkdWEgYnVrdSAoZGlwYWthaSB1bnR1ayBwZW11bGloYW4gcGVudWgpLgotICoqQ29udG9oIGRhdGEgc2VrYWxpIGtsaWsqKiB1bnR1ayB1amkgY29iYSwgZGFuIHRvbWJvbCBoYXB1cyBzZW11YSBkYXRhLgoKU2VtdWEgdGVrcyBhbnRhcm11a2EgbWVtYWthaSBiYWhhc2EgSW5kb25lc2lhLgoKIyMgUHJhc3lhcmF0CgotICoqTm9kZS5qcyAyMC45IGF0YXUgbGViaWggYmFydSoqIChkaXNhcmFua2FuIE5vZGUgMjIvMjQpIGRhbiBucG0uCi0gQnJvd3NlciBtb2Rlcm4gKENocm9tZSwgRWRnZSwgU2FmYXJpLCBGaXJlZm94KS4KCiMjIENhcmEgbWVuamFsYW5rYW4gZGkga29tcHV0ZXIgc2VuZGlyaQoKYGBgYmFzaAojIDEuIG1hc3VrIGtlIGZvbGRlciBwcm95ZWsKY2Qgd2ViLWFwcC1rZXVhbmdhbgoKIyAyLiBwYXNhbmcgZGVwZW5kZW5zaQpucG0gaW5zdGFsbAoKIyAzLiBtb2RlIHBlbmdlbWJhbmdhbgpucG0gcnVuIGRldgojIGJ1a2EgaHR0cDovL2xvY2FsaG9zdDozMDAwCmBgYAoKQ29iYSB2ZXJzaSBzdGF0aXMgaGFzaWwgYnVpbGQgKGluaWxhaCB5YW5nIGRpcGFzYW5nIGRpIEdpdEh1YiBQYWdlcyk6CgpgYGBiYXNoCm5wbSBydW4gYnVpbGQgICAgICMgaGFzaWxueWEgZGkgZm9sZGVyIG91dC8KbnBtIHJ1biBwcmV2aWV3ICAgIyBtZW55YWppa2FuIGZvbGRlciBvdXQvIGRpIGh0dHA6Ly9sb2NhbGhvc3Q6MzAwMApgYGAKClBlbWVyaWtzYWFuIHRpcGUgKG9wc2lvbmFsKToKCmBgYGJhc2gKbnBtIHJ1biB0eXBlY2hlY2sKYGBgCgo+IENhdGF0YW46IG11bGFpIHZlcnNpIGluaSBwcm95ZWsgbWVtYWthaSBgb3V0cHV0OiAiZXhwb3J0ImAsIGphZGkgKip0aWRhayBhZGEqKiBgbnBtIHN0YXJ0YAo+ICh0aWRhayBhZGEgc2VydmVyIE5leHQuanMpLiBIYWxhbWFuIHlhbmcgZGlwYWthaSBhZGFsYWggaXNpIGZvbGRlciBgb3V0L2AuCgojIyBDYXJhIG1lbWFzYW5nIG9ubGluZSAoR2l0SHViIFBhZ2VzKQoKUGFuZHVhbiBsYW5na2FobnlhIGFkYSBkaSAqKmBwYW5kdWFuLWRlcGxveS1naXRodWItcGFnZXMubWRgKiogKHNhdHUgZm9sZGVyIGRlbmdhbiBSRUFETUUgaW5pKS4KUmluZ2thc255YToKCjEuIFNlbXVhIGJlcmthcyBwcm95ZWsgZGktcHVzaCBrZSByZXBvIEdpdEh1Yi4KMi4gV29ya2Zsb3cgYC5naXRodWIvd29ya2Zsb3dzL2RlcGxveS55bWxgIG90b21hdGlzIGJ1aWxkICsgbWVuZXJiaXRrYW4gc2l0dXMgc2V0aWFwIGthbGkgYWRhIHB1c2gga2UgYG1haW5gLgozLiBEaSByZXBvOiAqKlNldHRpbmdzIOKGkiBQYWdlcyDihpIgU291cmNlOiBHaXRIdWIgQWN0aW9ucyoqLgoKYGJhc2VQYXRoYCB0aWRhayBwZXJsdSBkaXViYWggbWFudWFsOiB3b3JrZmxvdyBtZW5nYW1iaWwgbmFtYSByZXBvIGRhcmkgYEdJVEhVQl9SRVBPU0lUT1JZYCBkYW4KbWVueWV0ZWwgYE5FWFRfUFVCTElDX0JBU0VfUEFUSD0vPG5hbWEtcmVwbz5gIHNlYmVsdW0gYnVpbGQuIEthbGF1IGRpamFsYW5rYW4gZGkga29tcHV0ZXIgc2VuZGlyaQoodmFyaWFiZWwgaXR1IGtvc29uZyksIGFwbGlrYXNpIGphbGFuIGRpIGFrYXIgc2l0dXMuCgojIyBDYXJhIG1lbWFrYWkKCjEuICoqVGFtYmFoIHRyYW5zYWtzaToqKiBwaWxpaCAqKkJ1a3UqKiAoQmlzbmlzL1ByaWJhZGkpLCBwaWxpaCAqKlRpcGUqKiAoTWFzdWsvS2VsdWFyKSwgaXNpIHRhbmdnYWwsCiAgIGp1bWxhaCAoYW5na2Egc2FqYSksIGthdGVnb3JpIChiaXNhIHBpbGloIGRhcmkgZGFmdGFyIGF0YXUga2V0aWsgc2VuZGlyaSksIGxhbHUgY2F0YXRhbiBvcHNpb25hbC4KICAgVGVrYW4gKipUYW1iYWgqKi4KMi4gKipVYmFoIHRyYW5zYWtzaToqKiB0ZWthbiAqKlViYWgqKiBkaSBiYXJpcyB0YWJlbCwgZm9ybSBpa3V0IHRlcmlzaSwgbGFsdSB0ZWthbiAqKlNpbXBhbiBQZXJ1YmFoYW4qKi4KMy4gKipIYXB1cyB0cmFuc2Frc2k6KiogdGVrYW4gKipIYXB1cyoqIGRpIGJhcmlzIHRhYmVsLCBsYWx1IGtvbmZpcm1hc2kuCjQuICoqU2FyaW5nIGRhZnRhcjoqKiBwYWthaSB0b21ib2wgYnVrdSwgcGlsaWhhbiB0aXBlLCBwaWxpaGFuIGJ1bGFuLCBkYW4ga290YWsgcGVuY2FyaWFuIGRpIGF0YXMgdGFiZWwuCjUuICoqU2FsZG8qKiBkaSBiYWdpYW4gYXRhcyBzZWxhbHUgZGloaXR1bmcgdWxhbmcgb3RvbWF0aXMgZGFyaSBzZWx1cnVoIGRhdGEuCgojIyBDYXJhIGVrc3BvcgoKQWRhIGRpIHBhbmVsICoqRWtzcG9yICYgRGF0YSoqIChraXJpIGJhd2FoKToKCi0gKipQaWxpaCBidWt1IHlhbmcgZGlla3Nwb3I6KiogdG9tYm9sICoqS2VkdWFueWEqKiwgKipCaXNuaXMqKiwgYXRhdSAqKlByaWJhZGkqKi4gUGlsaWhhbiBpbmkgbWVuZW50dWthbiBpc2kgYmVya2FzIGRhbiBuYW1hIGJlcmthc255YS4KLSAqKkVrc3BvciBFeGNlbCAoLnhsc3gpKioKICAtIFBpbGloYW4gKipLZWR1YW55YSoqIC0+IHNhdHUgZmlsZSwgbGltYSBzaGVldDogYFRyYW5zYWtzaWAgKGdhYnVuZ2FuLCBhZGEga29sb20gYEJ1a3VgKSwgYEJpc25pc2AsIGBQcmliYWRpYCwgYFJpbmdrYXNhbmAsIGBQZXIgS2F0ZWdvcmlgLgogIC0gUGlsaWhhbiAqKkJpc25pcyoqIGF0YXUgKipQcmliYWRpKiogLT4gc2F0dSBmaWxlLCB0aWdhIHNoZWV0OiBgVHJhbnNha3NpYCAoaGFueWEgYnVrdSBpdHUpLCBgUmluZ2thc2FuYCAoaGFueWEgYmFyaXMgYnVrdSBpdHUsIHRhbnBhIGJhcmlzIFRvdGFsIEdhYnVuZ2FuKSwgYFBlciBLYXRlZ29yaWAgKGhhbnlhIGthdGVnb3JpIGJ1a3UgaXR1KS4KICAtIEtvbG9tIGp1bWxhaCBiZXJ1cGEgYW5na2EgZGVuZ2FuIGZvcm1hdCBgUnBgLgotICoqRWtzcG9yIENTViAoY2FkYW5nYW4pOioqIHNhdHUgZmlsZSBiZXJpc2kga29sb20gYEJ1a3VgLCBzdWRhaCBkaWZpbHRlciBzZXN1YWkgcGlsaWhhbiwgcGVtaXNhaCBgO2AsIGFkYSBCT00gVVRGLTguCiAgS2FsYXUgRXhjZWwgbWFsYWggbWVuYXJ1aCBzZW11YSBpc2kgZGkgc2F0dSBrb2xvbSwgZ3VuYWthbiAqKkRhdGEgPiBGcm9tIFRleHQvQ1NWKiogbGFsdSBwaWxpaCBwZW1pc2FoIHRpdGlrLWtvbWEuCi0gKipDYWRhbmdhbiAuanNvbiAoc2VtdWEgYnVrdSk6Kiogc2VsYWx1IG1lbXVhdCBrZWR1YSBidWt1LCBrYXJlbmEgYmVya2FzIGluaSBkaXBha2FpIHVudHVrIG1lbmdnYW50aSBzZWx1cnVoIGRhdGEgc2FhdCBkaXB1bGloa2FuLiBVbnR1ayBiZXJrYXMgcGVyIGJ1a3UsIHBha2FpIEV4Y2VsIGF0YXUgQ1NWLgotIENlbnRhbmcgKioiSGFueWEgZWtzcG9yIHlhbmcgc2VkYW5nIHRhbXBpbCBkaSBkYWZ0YXIiKioga2FsYXUgaW5naW4gbWVuZ2Vrc3BvciBoYXNpbCBmaWx0ZXIgc2FqYTsgaGFzaWxueWEgbGFsdSBkaXNhcmluZyBsYWdpIHNlc3VhaSBwaWxpaGFuIGJ1a3UuIEthbGF1IGtvbWJpbmFzaSBmaWx0ZXIgKyBwaWxpaGFuIGJ1a3UgdGlkYWsgbWVuZ2hhc2lsa2FuIGRhdGEsIHRvbWJvbCBla3Nwb3IgZGltYXRpa2FuIGRhbiBtdW5jdWwgcGVuamVsYXNhbi4KLSBOYW1hIGJlcmthcyBvdG9tYXRpcyBtZW1ha2FpIHRhbmdnYWwgaGFyaSBpbmksIG1pcy4gYGtldWFuZ2FuLWdhYnVuZ2FuLTIwMjYtMTItMTAueGxzeGAgYXRhdSBga2V1YW5nYW4tcHJpYmFkaS0yMDI2LTEyLTEwLmNzdmAuCi0gQmVya2FzIG1hc3VrIGtlIGZvbGRlciAqKlVuZHVoYW4qKiAoRG93bmxvYWRzKSBicm93c2VyLgoKIyMgUGVueWltcGFuYW4gZGF0YQoKLSBEYXRhIGRpc2ltcGFuIGRpICoqbG9jYWxTdG9yYWdlKiogYnJvd3NlciBkZW5nYW4ga3VuY2kgYGtldWFuZ2FuLWJpc25pcy1wcmliYWRpOnYxYC4KLSBEYXRhICoqdGlkYWsgZGlraXJpbSBrZSBzZXJ2ZXIgbWFuYSBwdW4qKiBkYW4gaGFueWEgYWRhIGRpIGJyb3dzZXIgdGVtcGF0IHBlbmNhdGF0YW4gZGlsYWt1a2FuLgotICoqUGVudGluZyB1bnR1ayB2ZXJzaSBvbmxpbmU6KiogZGF0YSB0ZXJpa2F0IHBhZGEgYWxhbWF0IHNpdHVzLiBEYXRhIHlhbmcgZGljYXRhdCBkaQogIGBodHRwczovLzxwZW5nZ3VuYT4uZ2l0aHViLmlvLzxuYW1hLXJlcG8+L2AgdGVycGlzYWggZGFyaSBkYXRhIGRpIGBodHRwOi8vbG9jYWxob3N0OjMwMDBgLgogIEphZGkgYmlhc2FrYW4gKipla3Nwb3IgYmVya2FsYSoqIHNlYmFnYWkgY2FkYW5nYW4sIGFwYWxhZ2kgc2ViZWx1bSBtZW5nZ2FudGkgYnJvd3NlciBhdGF1IG1lbmdoYXB1cyBkYXRhIHNpdHVzLgotIE1lbWJlcnNpaGthbiBkYXRhIHNpdHVzIC8gbWVtYWthaSBtb2RlIHByaXZhdCBkYXBhdCBtZW5naGFwdXMgY2F0YXRhbi4KLSBMYXBpc2FuIHBlbnlpbXBhbmFuIHN1ZGFoIGJlcmJlbnR1ayBhc3luYyAoYGxpYi9zdG9yYWdlL2xvY2FsU3RvcmUudHNgKSwgamFkaSBtdWRhaCBkaXBpbmRhaCBrZQogIEluZGV4ZWREQiBuYW50aSB0YW5wYSBtZW5ndWJhaCBrb21wb25lbiBVSS4KCiMjIFN0cnVrdHVyIGZvbGRlcgoKYGBgCndlYi1hcHAta2V1YW5nYW4vCuKUnOKUgOKUgCBhcHAvCuKUgiAgIOKUnOKUgOKUgCBnbG9iYWxzLmNzcyAgICAgICAgIyBUYWlsd2luZCArIGdheWEgZGFzYXIK4pSCICAg4pSc4pSA4pSAIGljb24uc3ZnICAgICAgICAgICAjIGlrb24gdGFiIGJyb3dzZXIgKGZhdmljb24pCuKUgiAgIOKUnOKUgOKUgCBsYXlvdXQudHN4ICAgICAgICAgIyBsYXlvdXQgJiBtZXRhZGF0YSAobGFuZz0iaWQiKQrilIIgICDilJTilIDilIAgcGFnZS50c3ggICAgICAgICAgICMgaGFsYW1hbiB1dGFtYQrilJzilIDilIAgY29tcG9uZW50cy8K4pSCICAg4pSc4pSA4pSAIEZpbmFuY2VBcHAudHN4ICAgICAgICAgIyBwZW55dXN1biBoYWxhbWFuICsgZmlsdGVyCuKUgiAgIOKUnOKUgOKUgCBCYWxhbmNlQ2FyZHMudHN4ICAgICAgICMgc2FsZG8gcGVyIGJ1a3UgJiB0b3RhbCBnYWJ1bmdhbgrilIIgICDilJzilIDilIAgVHJhbnNhY3Rpb25Gb3JtLnRzeCAgICAjIGZvcm0gdGFtYmFoL3ViYWgK4pSCICAg4pSc4pSA4pSAIFRyYW5zYWN0aW9uTGlzdC50c3ggICAgIyB0YWJlbCB0cmFuc2Frc2kgKyBha3NpCuKUgiAgIOKUlOKUgOKUgCBFeHBvcnRQYW5lbC50c3ggICAgICAgICMgZWtzcG9yIEV4Y2VsL0NTViAmIGtlbG9sYSBkYXRhCuKUnOKUgOKUgCBsaWIvCuKUgiAgIOKUnOKUgOKUgCB0eXBlcy50cyAgICAgICAgICAgICAgICMgbW9kZWwgZGF0YSAoYnVrdSwgdGlwZSwgdHJhbnNha3NpKQrilIIgICDilJzilIDilIAgY2F0ZWdvcmllcy50cyAgICAgICAgICAjIGthdGVnb3JpIGJhd2FhbiBwZXIgYnVrdQrilIIgICDilJzilIDilIAgZm9ybWF0LnRzICAgICAgICAgICAgICAjIGZvcm1hdCBSdXBpYWggJiB0YW5nZ2FsIEluZG9uZXNpYQrilIIgICDilJzilIDilIAgc3VtbWFyeS50cyAgICAgICAgICAgICAjIHJpbmdrYXNhbiBzYWxkbywgZmlsdGVyLCBwZW5ndXJ1dGFuCuKUgiAgIOKUnOKUgOKUgCBzYW1wbGUtZGF0YS50cyAgICAgICAgICMgY29udG9oIGRhdGEgc2VrYWxpIGtsaWsK4pSCICAg4pSc4pSA4pSAIHN0b3JhZ2UvbG9jYWxTdG9yZS50cyAgIyBsYXBpc2FuIHBlbnlpbXBhbmFuIGxva2FsCuKUgiAgIOKUnOKUgOKUgCBzdG9yZS91c2VUcmFuc2FjdGlvbnMudHMgIyBob29rIGRhdGEgdW50dWsgVUkK4pSCICAg4pSU4pSA4pSAIGV4cG9ydC9leHBvcnRlcnMudHMgICAgIyBla3Nwb3IgLnhsc3ggJiBDU1YgKGRpIHNpc2kga2xpZW4pCuKUnOKUgOKUgCAuZ2l0aHViL3dvcmtmbG93cy9kZXBsb3kueW1sICAjIGRlcGxveSBvdG9tYXRpcyBrZSBHaXRIdWIgUGFnZXMK4pSc4pSA4pSAIHBhbmR1YW4tZGVwbG95LWdpdGh1Yi1wYWdlcy5tZArilJzilIDilIAgbmV4dC5jb25maWcubWpzCuKUnOKUgOKUgCBwb3N0Y3NzLmNvbmZpZy5tanMK4pSc4pSA4pSAIHRzY29uZmlnLmpzb24K4pSU4pSA4pSAIHBhY2thZ2UuanNvbgpgYGAKCiMjIFN0YWNrICYga2VwdXR1c2FuCgotICoqTmV4dC5qcyAxNiAoQXBwIFJvdXRlcikgKyBSZWFjdCAxOSArIFR5cGVTY3JpcHQqKgotICoqVGFpbHdpbmQgQ1NTIDQqKgotICoqU2hlZXRKUyAoYHhsc3hgKSoqIHVudHVrIGVrc3BvciBFeGNlbCwgYEJsb2JgICsgYFVSTC5jcmVhdGVPYmplY3RVUkxgIHVudHVrIENTVgotICoqbG9jYWwtZmlyc3Q6KiogdGFucGEgYmFja2VuZCwgdGFucGEgUG9zdGdyZVNRTC4gUG9zdGdyZVNRTC9zaW5rcm9uaXNhc2kgZGl0dW5kYSBzYW1wYWkgYmVuYXItYmVuYXIKICBkaWJ1dHVoa2FuIChtaXMuIGFrc2VzIGRhcmkgYmViZXJhcGEgcGVyYW5na2F0KS4KLSAqKlN0YXRpYyBleHBvcnQgKGBvdXRwdXQ6ICJleHBvcnQiYCkqKiBzdXBheWEgYmlzYSBkaXBhc2FuZyBkaSBob3N0aW5nIHN0YXRpcyBzZXBlcnRpIEdpdEh1YiBQYWdlcy4KCiMjIExhbmdrYWggbGFuanV0YW4geWFuZyBtdW5na2luCgoxLiBQaW5kYWggcGVueWltcGFuYW4gZGFyaSBsb2NhbFN0b3JhZ2Uga2UgSW5kZXhlZERCIChiZXJrYXMgYGxpYi9zdG9yYWdlL2xvY2FsU3RvcmUudHNgIHNhamEpLgoyLiBJbXBvciBrZW1iYWxpIGRhcmkgQ1NWL0V4Y2VsLgozLiBMYXBvcmFuIGJ1bGFuYW4gKGdyYWZpayBhcnVzIGthcyBwZXIga2F0ZWdvcmkpLgoKIyMgQ2F0YXRhbiB2ZXJpZmlrYXNpCgotIGBucG0gaW5zdGFsbGAgYmVyaGFzaWwsIGBucHggdHNjIC0tbm9FbWl0YCB0YW5wYSBlcnJvciwgZGFuIGBucG0gcnVuIGJ1aWxkYCBzdWtzZXMgKE5leHQuanMgMTYuNS4xKS4KLSBCdWlsZCBzdGF0aXMgZGl1amkgZHVhIGthbGk6IHRhbnBhIGBiYXNlUGF0aGAgKHNlcGVydGkgZGkga29tcHV0ZXIgc2VuZGlyaSkgZGFuIGRlbmdhbgogIGBORVhUX1BVQkxJQ19CQVNFX1BBVEg9L3dlYi1hcHAta2V1YW5nYW5gIChzZXBlcnRpIGRpIEdpdEh1YiBQYWdlcyksIGtlZHVhbnlhIGJlcnNpaCB0YW5wYSBlcnJvci4KLSBIYWxhbWFuIGhhc2lsIGJ1aWxkIGRpdWppIGRpIGJyb3dzZXIgc3VuZ2d1aGFuIChzaXR1cyBkaXNhamlrYW4gc3RhdGlzIGRhcmkgZm9sZGVyIGBvdXQvYCk6CiAgaXNpIGNvbnRvaCBkYXRhLCB0YW1iYWggdHJhbnNha3NpIGxld2F0IGZvcm0sIHNhbGRvIHRlcmhpdHVuZyAoQmlzbmlzIFJwIDYuNjAwLjAwMCwgUHJpYmFkaQogIFJwIDUuMTMwLjAwMCwgVG90YWwgUnAgMTEuNzMwLjAwMCksIGRhdGEgYmVydGFoYW4gc2V0ZWxhaCBoYWxhbWFuIGRpbXVhdCB1bGFuZywgZWtzcG9yIC54bHN4CiAgKDMgc2hlZXQ6IFRyYW5zYWtzaSwgUmluZ2thc2FuLCBQZXIgS2F0ZWdvcmkpIGRhbiBDU1YgYmVyaGFzaWwgdGVydW5kdWgsIHRhbnBhIGVycm9yIGRpIGtvbnNvbC4KCiMjIFBhc3Njb2RlICYgdGFtcGlsYW4gYmFydSAoMTAgRGVzZW1iZXIgMjAyNikKCi0gKipBdXRoIHBhc3Njb2RlIGxva2FsOioqIHNhYXQgcGVydGFtYSBkaWJ1a2EsIGFwbGlrYXNpIG1lbWludGEgcGFzc2NvZGUgNi0xMiBhbmdrYS4gUGFzc2NvZGUgdGlkYWsKICBwZXJuYWggZGlzaW1wYW4sIHlhbmcgdGVyc2ltcGFuIGhhbnlhIHZlcmlmaWVyICh0dXJ1bmFuIFBCS0RGMi1TSEEyNTYgKyBzYWx0KSBkaQogIGBrZXVhbmdhbi1iaXNuaXMtcHJpYmFkaTphdXRoOnYxYC4gU2VzaSBoYW55YSBkaSBtZW1vcmksIGphZGkgbXVhdCB1bGFuZyBoYWxhbWFuID0gdGVya3VuY2kgbGFnaS4KLSAqKkRhdGEgdGVyZW5rcmlwc2kgKEFFUy1HQ00gMjU2KSoqIGJlZ2l0dSBwYXNzY29kZSBha3RpZi4gRGF0YSBsYW1hIGJlcmJlbnR1ayBhcnJheSBwb2xvcyBpa3V0CiAgZGltaWdyYXNpIG90b21hdGlzIHNhYXQgdW5sb2NrLCBqYWRpIGNhdGF0YW4gbGFtYSB0aWRhayBoaWxhbmcuCi0gKipCaXNhIGRpcGFrYWkgdGFucGEgcGFzc2NvZGUqKiAodG9tYm9sICJMZXdhdGkgZHVsdSIpLCBkYW4gcGFzc2NvZGUgYmlzYSBkaW55YWxha2FuIGthcGFuIHNhamEKICBkYXJpIHBhbmVsICoqS2VhbWFuYW4qKi4KLSAqKlRhbXBpbGFuIGJhcnU6KiogaGVybyBzYWxkbyBkZW5nYW4gYnVmZmVyIGJhciBzdGF0dXMgYXJ1cywga2FydHUgcGVyIGJ1a3UsIGR1YSBtb2RlIGRhZnRhcgogIChnYXJpcyB3YWt0dSBkZW5nYW4gcHJhdGluamF1LCBkYW4gdGFiZWwpLCBub3RpZmlrYXNpIGdheWEgcGlsbCBtZWxheWFuZywgdGVtYSB0ZXJhbmcvZ2VsYXAuCi0gUmluY2lhbm55YSBhZGEgZGkgKipgQ0FUQVRBTi1BVVRILURBTi1VSS5tZGAqKi4K
+# Keuangan Bisnis & Pribadi (local-first, siap GitHub Pages)
+
+Catat keuangan **bisnis** dan **pribadi** dalam satu tempat. Semua data disimpan lokal di browser (tanpa
+backend, tanpa database), dan hasilnya bisa diekspor ke Excel (.xlsx) atau CSV.
+
+Versi ini adalah kelanjutan dari versi satu file HTML (`keuangan-bisnis-pribadi.html`) dengan stack
+Next.js + React + Tailwind CSS, dan sudah disiapkan supaya bisa dipasang **online** sebagai situs statis
+di GitHub Pages.
+
+## Fitur
+
+- **Dua buku dalam satu aplikasi:** Bisnis dan Pribadi, plus **total gabungan**.
+- **CRUD transaksi:** tambah, ubah, hapus. Isi: buku, tipe (masuk/keluar), tanggal, jumlah, kategori, catatan.
+- **Saldo otomatis:** total masuk, total keluar, dan saldo per buku + total gabungan.
+- **Filter & pencarian:** per buku, per tipe, per bulan, dan kata kunci kategori/catatan.
+- **Ekspor per buku:** pilih **Keduanya**, **Bisnis**, atau **Pribadi**. Excel untuk "Keduanya" menghasilkan sheet `Transaksi` + `Bisnis` + `Pribadi` + `Ringkasan` + `Per Kategori`; pilihan satu buku menghasilkan 3 sheet yang sudah difilter.
+- **Ekspor CSV (cadangan):** satu file dengan kolom `Buku`, pemisah titik-koma (`;`) supaya rapi dibuka di Excel berbahasa Indonesia.
+- **Nama berkas ikut pilihan:** `keuangan-gabungan-2026-12-10.xlsx`, `keuangan-bisnis-2026-12-10.xlsx`, `keuangan-pribadi-2026-12-10.csv`. Cadangan `.json` selalu memuat kedua buku (dipakai untuk pemulihan penuh).
+- **Contoh data sekali klik** untuk uji coba, dan tombol hapus semua data.
+
+Semua teks antarmuka memakai bahasa Indonesia.
+
+## Prasyarat
+
+- **Node.js 20.9 atau lebih baru** (disarankan Node 22/24) dan npm.
+- Browser modern (Chrome, Edge, Safari, Firefox).
+
+## Cara menjalankan di komputer sendiri
+
+```bash
+# 1. masuk ke folder proyek
+cd web-app-keuangan
+
+# 2. pasang dependensi
+npm install
+
+# 3. mode pengembangan
+npm run dev
+# buka http://localhost:3000
+```
+
+Coba versi statis hasil build (inilah yang dipasang di GitHub Pages):
+
+```bash
+npm run build     # hasilnya di folder out/
+npm run preview   # menyajikan folder out/ di http://localhost:3000
+```
+
+Pemeriksaan tipe (opsional):
+
+```bash
+npm run typecheck
+```
+
+> Catatan: mulai versi ini proyek memakai `output: "export"`, jadi **tidak ada** `npm start`
+> (tidak ada server Next.js). Halaman yang dipakai adalah isi folder `out/`.
+
+## Cara memasang online (GitHub Pages)
+
+Panduan langkahnya ada di **`panduan-deploy-github-pages.md`** (satu folder dengan README ini).
+Ringkasnya:
+
+1. Semua berkas proyek di-push ke repo GitHub.
+2. Workflow `.github/workflows/deploy.yml` otomatis build + menerbitkan situs setiap kali ada push ke `main`.
+3. Di repo: **Settings → Pages → Source: GitHub Actions**.
+
+`basePath` tidak perlu diubah manual: workflow mengambil nama repo dari `GITHUB_REPOSITORY` dan
+menyetel `NEXT_PUBLIC_BASE_PATH=/<nama-repo>` sebelum build. Kalau dijalankan di komputer sendiri
+(variabel itu kosong), aplikasi jalan di akar situs.
+
+## Cara memakai
+
+1. **Tambah transaksi:** pilih **Buku** (Bisnis/Pribadi), pilih **Tipe** (Masuk/Keluar), isi tanggal,
+   jumlah (angka saja), kategori (bisa pilih dari daftar atau ketik sendiri), lalu catatan opsional.
+   Tekan **Tambah**.
+2. **Ubah transaksi:** tekan **Ubah** di baris tabel, form ikut terisi, lalu tekan **Simpan Perubahan**.
+3. **Hapus transaksi:** tekan **Hapus** di baris tabel, lalu konfirmasi.
+4. **Saring daftar:** pakai tombol buku, pilihan tipe, pilihan bulan, dan kotak pencarian di atas tabel.
+5. **Saldo** di bagian atas selalu dihitung ulang otomatis dari seluruh data.
+
+## Cara ekspor
+
+Ada di panel **Ekspor & Data** (kiri bawah):
+
+- **Pilih buku yang diekspor:** tombol **Keduanya**, **Bisnis**, atau **Pribadi**. Pilihan ini menentukan isi berkas dan nama berkasnya.
+- **Ekspor Excel (.xlsx)**
+  - Pilihan **Keduanya** -> satu file, lima sheet: `Transaksi` (gabungan, ada kolom `Buku`), `Bisnis`, `Pribadi`, `Ringkasan`, `Per Kategori`.
+  - Pilihan **Bisnis** atau **Pribadi** -> satu file, tiga sheet: `Transaksi` (hanya buku itu), `Ringkasan` (hanya baris buku itu, tanpa baris Total Gabungan), `Per Kategori` (hanya kategori buku itu).
+  - Kolom jumlah berupa angka dengan format `Rp`.
+- **Ekspor CSV (cadangan):** satu file berisi kolom `Buku`, sudah difilter sesuai pilihan, pemisah `;`, ada BOM UTF-8.
+  Kalau Excel malah menaruh semua isi di satu kolom, gunakan **Data > From Text/CSV** lalu pilih pemisah titik-koma.
+- **Cadangan .json (semua buku):** selalu memuat kedua buku, karena berkas ini dipakai untuk mengganti seluruh data saat dipulihkan. Untuk berkas per buku, pakai Excel atau CSV.
+- Centang **"Hanya ekspor yang sedang tampil di daftar"** kalau ingin mengekspor hasil filter saja; hasilnya lalu disaring lagi sesuai pilihan buku. Kalau kombinasi filter + pilihan buku tidak menghasilkan data, tombol ekspor dimatikan dan muncul penjelasan.
+- Nama berkas otomatis memakai tanggal hari ini, mis. `keuangan-gabungan-2026-12-10.xlsx` atau `keuangan-pribadi-2026-12-10.csv`.
+- Berkas masuk ke folder **Unduhan** (Downloads) browser.
+
+## Penyimpanan data
+
+- Data disimpan di **localStorage** browser dengan kunci `keuangan-bisnis-pribadi:v1`.
+- Data **tidak dikirim ke server mana pun** dan hanya ada di browser tempat pencatatan dilakukan.
+- **Penting untuk versi online:** data terikat pada alamat situs. Data yang dicatat di
+  `https://<pengguna>.github.io/<nama-repo>/` terpisah dari data di `http://localhost:3000`.
+  Jadi biasakan **ekspor berkala** sebagai cadangan, apalagi sebelum mengganti browser atau menghapus data situs.
+- Membersihkan data situs / memakai mode privat dapat menghapus catatan.
+- Lapisan penyimpanan sudah berbentuk async (`lib/storage/localStore.ts`), jadi mudah dipindah ke
+  IndexedDB nanti tanpa mengubah komponen UI.
+
+## Struktur folder
+
+```
+web-app-keuangan/
+├── app/
+│   ├── globals.css        # Tailwind + gaya dasar
+│   ├── icon.svg           # ikon tab browser (favicon)
+│   ├── layout.tsx         # layout & metadata (lang="id")
+│   └── page.tsx           # halaman utama
+├── components/
+│   ├── FinanceApp.tsx         # penyusun halaman + filter
+│   ├── BalanceCards.tsx       # saldo per buku & total gabungan
+│   ├── TransactionForm.tsx    # form tambah/ubah
+│   ├── TransactionList.tsx    # tabel transaksi + aksi
+│   └── ExportPanel.tsx        # ekspor Excel/CSV & kelola data
+├── lib/
+│   ├── types.ts               # model data (buku, tipe, transaksi)
+│   ├── categories.ts          # kategori bawaan per buku
+│   ├── format.ts              # format Rupiah & tanggal Indonesia
+│   ├── summary.ts             # ringkasan saldo, filter, pengurutan
+│   ├── sample-data.ts         # contoh data sekali klik
+│   ├── storage/localStore.ts  # lapisan penyimpanan lokal
+│   ├── store/useTransactions.ts # hook data untuk UI
+│   └── export/exporters.ts    # ekspor .xlsx & CSV (di sisi klien)
+├── .github/workflows/deploy.yml  # deploy otomatis ke GitHub Pages
+├── panduan-deploy-github-pages.md
+├── next.config.mjs
+├── postcss.config.mjs
+├── tsconfig.json
+└── package.json
+```
+
+## Stack & keputusan
+
+- **Next.js 16 (App Router) + React 19 + TypeScript**
+- **Tailwind CSS 4**
+- **SheetJS (`xlsx`)** untuk ekspor Excel, `Blob` + `URL.createObjectURL` untuk CSV
+- **local-first:** tanpa backend, tanpa PostgreSQL. PostgreSQL/sinkronisasi ditunda sampai benar-benar
+  dibutuhkan (mis. akses dari beberapa perangkat).
+- **Static export (`output: "export"`)** supaya bisa dipasang di hosting statis seperti GitHub Pages.
+
+## Langkah lanjutan yang mungkin
+
+1. Pindah penyimpanan dari localStorage ke IndexedDB (berkas `lib/storage/localStore.ts` saja).
+2. Impor kembali dari CSV/Excel.
+3. Laporan bulanan (grafik arus kas per kategori).
+
+## Catatan verifikasi
+
+- `npm install` berhasil, `npx tsc --noEmit` tanpa error, dan `npm run build` sukses (Next.js 16.5.1).
+- Build statis diuji dua kali: tanpa `basePath` (seperti di komputer sendiri) dan dengan
+  `NEXT_PUBLIC_BASE_PATH=/web-app-keuangan` (seperti di GitHub Pages), keduanya bersih tanpa error.
+- Halaman hasil build diuji di browser sungguhan (situs disajikan statis dari folder `out/`):
+  isi contoh data, tambah transaksi lewat form, saldo terhitung (Bisnis Rp 6.600.000, Pribadi
+  Rp 5.130.000, Total Rp 11.730.000), data bertahan setelah halaman dimuat ulang, ekspor .xlsx
+  (3 sheet: Transaksi, Ringkasan, Per Kategori) dan CSV berhasil terunduh, tanpa error di konsol.
+
+## Passcode & tampilan baru (10 Desember 2026)
+
+- **Auth passcode lokal:** saat pertama dibuka, aplikasi meminta passcode 6-12 angka. Passcode tidak
+  pernah disimpan, yang tersimpan hanya verifier (turunan PBKDF2-SHA256 + salt) di
+  `keuangan-bisnis-pribadi:auth:v1`. Sesi hanya di memori, jadi muat ulang halaman = terkunci lagi.
+- **Data terenkripsi (AES-GCM 256)** begitu passcode aktif. Data lama berbentuk array polos ikut
+  dimigrasi otomatis saat unlock, jadi catatan lama tidak hilang.
+- **Bisa dipakai tanpa passcode** (tombol "Lewati dulu"), dan passcode bisa dinyalakan kapan saja
+  dari panel **Keamanan**.
+- **Tampilan baru:** hero saldo dengan buffer bar status arus, kartu per buku, dua mode daftar
+  (garis waktu dengan pratinjau, dan tabel), notifikasi gaya pill melayang, tema terang/gelap.
+- Rinciannya ada di **`CATATAN-AUTH-DAN-UI.md`**.

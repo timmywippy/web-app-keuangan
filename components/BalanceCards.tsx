@@ -1,71 +1,86 @@
+"use client";
+
 import type { Ringkasan } from "@/lib/summary";
 import { formatRupiah } from "@/lib/format";
+import BufferBar from "./BufferBar";
 
 interface Props {
   ringkasan: Ringkasan;
 }
 
-function Baris({ label, nilai, warna }: { label: string; nilai: number; warna: string }) {
-  return (
-    <div className="flex items-center justify-between text-sm">
-      <span className="text-slate-500">{label}</span>
-      <span className={warna}>{formatRupiah(nilai)}</span>
-    </div>
-  );
-}
+const WARNA_BUKU: Record<string, string> = {
+  Bisnis: "#0ea5e9",
+  Pribadi: "#8b5cf6",
+  "Total gabungan": "#10b981",
+};
 
 export default function BalanceCards({ ringkasan }: Props) {
   const kartu = [
     {
-      judul: "Saldo Bisnis",
+      judul: "Bisnis",
       saldo: ringkasan.perBuku.bisnis.saldo,
       masuk: ringkasan.perBuku.bisnis.masuk,
       keluar: ringkasan.perBuku.bisnis.keluar,
       jumlah: ringkasan.perBuku.bisnis.jumlah,
-      aksen: "border-t-sky-500",
     },
     {
-      judul: "Saldo Pribadi",
+      judul: "Pribadi",
       saldo: ringkasan.perBuku.pribadi.saldo,
       masuk: ringkasan.perBuku.pribadi.masuk,
       keluar: ringkasan.perBuku.pribadi.keluar,
       jumlah: ringkasan.perBuku.pribadi.jumlah,
-      aksen: "border-t-violet-500",
     },
     {
-      judul: "Total Gabungan",
+      judul: "Total gabungan",
       saldo: ringkasan.total.saldo,
       masuk: ringkasan.total.masuk,
       keluar: ringkasan.total.keluar,
       jumlah: ringkasan.total.jumlah,
-      aksen: "border-t-emerald-500",
     },
   ];
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {kartu.map((item) => (
-        <section
-          key={item.judul}
-          className={`rounded-xl border border-slate-200 border-t-4 bg-white p-4 shadow-sm ${item.aksen}`}
-        >
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-            {item.judul}
-          </p>
-          <p
-            className={`mt-2 text-2xl font-bold ${
-              item.saldo < 0 ? "text-rose-600" : "text-slate-900"
-            }`}
-          >
-            {formatRupiah(item.saldo)}
-          </p>
-          <p className="mt-1 text-xs text-slate-400">{item.jumlah} transaksi</p>
-          <div className="mt-3 space-y-1 border-t border-slate-100 pt-3">
-            <Baris label="Masuk" nilai={item.masuk} warna="font-medium text-emerald-600" />
-            <Baris label="Keluar" nilai={item.keluar} warna="font-medium text-rose-600" />
-          </div>
-        </section>
-      ))}
+    <div className="grid gap-4 lg:grid-cols-3">
+      {kartu.map((item) => {
+        const warna = WARNA_BUKU[item.judul] ?? "var(--brand)";
+        return (
+          <section key={item.judul} className="kartu p-4">
+            <div className="flex items-center justify-between">
+              <span className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full" style={{ background: warna }} />
+                <span className="text-sm font-semibold tracking-tight">{item.judul}</span>
+              </span>
+              <span className="angka text-[11px] teks-muted">{item.jumlah} transaksi</span>
+            </div>
+
+            <p
+              className="angka mt-3 text-2xl font-semibold tracking-tight"
+              style={{ color: item.saldo < 0 ? "var(--keluar)" : "var(--text)" }}
+            >
+              {formatRupiah(item.saldo)}
+            </p>
+
+            <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
+              <div>
+                <p className="teks-muted">Masuk</p>
+                <p className="angka font-semibold" style={{ color: "var(--masuk)" }}>
+                  {formatRupiah(item.masuk)}
+                </p>
+              </div>
+              <div>
+                <p className="teks-muted">Keluar</p>
+                <p className="angka font-semibold" style={{ color: "var(--keluar)" }}>
+                  {formatRupiah(item.keluar)}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-3.5 border-t pt-3.5" style={{ borderColor: "var(--border)" }}>
+              <BufferBar masuk={item.masuk} keluar={item.keluar} />
+            </div>
+          </section>
+        );
+      })}
     </div>
   );
 }

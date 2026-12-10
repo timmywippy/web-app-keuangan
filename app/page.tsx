@@ -1,5 +1,5 @@
-import FinanceApp from "@/components/FinanceApp";
+import AuthGate from "@/components/AuthGate";
 
 export default function Page() {
-  return <FinanceApp />;
+  return <AuthGate />;
 }

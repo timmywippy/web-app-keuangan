@@ -158,3 +158,16 @@ web-app-keuangan/
   isi contoh data, tambah transaksi lewat form, saldo terhitung (Bisnis Rp 6.600.000, Pribadi
   Rp 5.130.000, Total Rp 11.730.000), data bertahan setelah halaman dimuat ulang, ekspor .xlsx
   (3 sheet: Transaksi, Ringkasan, Per Kategori) dan CSV berhasil terunduh, tanpa error di konsol.
+
+## Passcode & tampilan baru (10 Desember 2026)
+
+- **Auth passcode lokal:** saat pertama dibuka, aplikasi meminta passcode 6-12 angka. Passcode tidak
+  pernah disimpan, yang tersimpan hanya verifier (turunan PBKDF2-SHA256 + salt) di
+  `keuangan-bisnis-pribadi:auth:v1`. Sesi hanya di memori, jadi muat ulang halaman = terkunci lagi.
+- **Data terenkripsi (AES-GCM 256)** begitu passcode aktif. Data lama berbentuk array polos ikut
+  dimigrasi otomatis saat unlock, jadi catatan lama tidak hilang.
+- **Bisa dipakai tanpa passcode** (tombol "Lewati dulu"), dan passcode bisa dinyalakan kapan saja
+  dari panel **Keamanan**.
+- **Tampilan baru:** hero saldo dengan buffer bar status arus, kartu per buku, dua mode daftar
+  (garis waktu dengan pratinjau, dan tabel), notifikasi gaya pill melayang, tema terang/gelap.
+- Rinciannya ada di **`CATATAN-AUTH-DAN-UI.md`**.

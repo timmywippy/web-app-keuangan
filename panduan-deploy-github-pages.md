@@ -1,27 +1,67 @@
 # Panduan Deploy: Web App Keuangan di GitHub Pages
 
 App keuangan (bisnis & pribadi) ini adalah situs **statis**: semua data tersimpan di browser
-(localStorage), tidak ada backend. Karena itu ia bisa dibuka online gratis lewat **GitHub Pages**.
+(localStorage), tidak ada backend. Karena itu ia dipasang online gratis lewat **GitHub Pages**.
 
-Panduan ini memakai:
-- **Nama repo:** `web-app-keuangan` (kalau kamu mengganti namanya, cukup ganti semua tulisan
-  `web-app-keuangan` di panduan ini dengan nama baru — tidak ada bagian lain yang perlu diubah).
+- **Nama repo:** `web-app-keuangan`
 - **Akun GitHub:** `timmywippy`
 - **Alamat situs:** `https://timmywippy.github.io/web-app-keuangan/`
+- **Repo:** `https://github.com/timmywippy/web-app-keuangan` (publik)
 
-## Ringkasan singkat
+## Status saat ini (9 Desember 2026)
+
+Situsnya **sudah live** dan sudah diuji langsung dari internet: halaman terbuka, saldo terhitung,
+tombol "Isi contoh data" dan "Ekspor Excel (.xlsx)" berfungsi, dan tidak ada aset yang gagal dimuat.
+
+Pengaturan yang sudah beres (tidak perlu diulang):
 
 | Hal | Nilai |
 | --- | --- |
-| Alamat situs | `https://timmywippy.github.io/web-app-keuangan/` |
-| Repo | `https://github.com/timmywippy/web-app-keuangan` |
+| Repo | `https://github.com/timmywippy/web-app-keuangan` (publik) |
 | Sumber deploy | `.github/workflows/deploy.yml` (GitHub Actions) |
-| Cara update | `git push` ke branch `main`, sisanya otomatis |
-| Waktu deploy | sekitar 1-2 menit setelah push |
+| Settings → Pages → Source | **GitHub Actions** (sudah diset) |
+| Cara update | `git push` ke branch `main`, deploy jalan otomatis |
+| Waktu deploy | ± 1 menit setelah push |
 
-## Deploy pertama kali (sekali saja)
+Jadi **satu-satunya rutinitas yang perlu kamu lakukan ke depan adalah push** kalau ada perubahan.
+Langkah "deploy pertama kali" di bawah hanya sebagai catatan/sejarah, bukan hal yang harus dilakukan lagi.
 
-Kalau repo-nya sudah ada dan sudah diisi berkas proyek, langsung lompat ke langkah **3**.
+## Cara update di kemudian hari (yang utama)
+
+Sekali saja di komputer: ambil salinan repo-nya.
+
+```bash
+git clone https://github.com/timmywippy/web-app-keuangan.git
+cd web-app-keuangan
+npm install
+```
+
+Setiap kali ingin mengubah sesuatu:
+
+```bash
+# 1. ubah berkas sesuai kebutuhan, lalu uji dulu di komputer sendiri
+npm run build
+npm run preview        # buka http://localhost:3000
+
+# 2. kirim perubahannya
+git add .
+git commit -m "Perbarui tampilan/ fitur"
+git push
+```
+
+Setelah `git push`:
+
+- Workflow otomatis build ulang dan menerbitkan versi baru (± 1 menit). Tidak perlu membuka GitHub.
+- Ingin memastikan deploy-nya sukses? Buka tab **Actions** di repo; keduanya harus hijau
+  (**Build statis** dan **Terbitkan**). Bisa juga lihat status lewat `gh run list`.
+- Kalau workflow tidak jalan otomatis, buka **Actions → Deploy ke GitHub Pages → Run workflow**
+  (tombol *Run workflow* dari branch `main`).
+- Perubahan kecil (mis. ganti teks) juga bisa langsung dilakukan di editor web GitHub: buka berkasnya,
+  tekan ikon pensil, simpan sebagai commit ke `main`. Deploy tetap jalan otomatis.
+
+## Deploy pertama kali (catatan, sudah dilakukan)
+
+Dokumentasi ini disimpan supaya kalau nanti mau memasang app serupa di repo lain, langkahnya jelas.
 
 1. **Buat repo kosong di GitHub**
    - Buka `https://github.com/new`.
@@ -45,33 +85,11 @@ Kalau repo-nya sudah ada dan sudah diisi berkas proyek, langsung lompat ke langk
    - Simpan. Setelah itu setiap push ke `main` akan otomatis menerbitkan situs.
 
 4. **Tunggu deploy pertama**
-   - Buka tab **Actions** di repo. Workflow "Deploy ke GitHub Pages" akan jalan ± 1-2 menit.
-   - Tanda berhasil: job **Build statis** dan **Terbitkan** keduanya hijau.
+   - Tab **Actions**: workflow "Deploy ke GitHub Pages" jalan ± 1 menit. Tanda berhasil: job
+     **Build statis** dan **Terbitkan** keduanya hijau.
    - Buka `https://timmywippy.github.io/web-app-keuangan/` (bisa perlu sekali refresh di menit pertama).
-   - Tips: kalau belum ada data, tekan **"Isi contoh data"** di panel **Ekspor & Data** untuk memastikan
+   - Kalau belum ada data, tekan **"Isi contoh data"** di panel **Ekspor & Data** untuk memastikan
      app jalan, lalu **"Hapus semua data"** kalau mau mulai dari kosong.
-
-## Cara update di kemudian hari
-
-```bash
-# 1. ubah berkas sesuai kebutuhan, lalu cek dulu di komputer sendiri
-npm run build
-npm run preview        # buka http://localhost:3000
-
-# 2. kirim perubahannya
-git add .
-git commit -m "Perbarui tampilan/ fitur"
-git push
-```
-
-Setelah `git push`:
-
-- Workflow otomatis build ulang dan menerbitkan versi baru (± 1-2 menit).
-- Tidak perlu buka GitHub; cukup lihat tab **Actions** kalau ingin memastikan deploy-nya sukses.
-- Kalau workflow tidak jalan otomatis, buka **Actions → Deploy ke GitHub Pages → Run workflow**
-  (tombol *Run workflow* dari branch `main`).
-
-Kalau hanya ingin memperbarui tanpa mengubah kode, tidak ada hal lain yang perlu dilakukan.
 
 ## Kenapa basePath tidak perlu diubah manual
 
@@ -92,6 +110,8 @@ repo di GitHub, dan alamat situsnya ikut berubah menjadi `https://timmywippy.git
   (pakai **Isi contoh data** atau isi ulang manual).
 - Menghapus "data situs" di browser, memakai mode privat/incognito, atau mengganti browser akan
   menghilangkan catatan. **Biasakan ekspor .xlsx berkala** dari panel **Ekspor & Data** sebagai cadangan.
+- Sebelum uji coba di HP, ingat data contoh di bawah ini bukan data asli: tekan **"Hapus semua data"**
+  dulu kalau sudah selesai menguji.
 - Kalau nanti ingin catatan yang sama bisa dibuka dari HP dan laptop sekaligus, opsi lanjutannya adalah
   pindah ke IndexedDB + sinkronisasi, atau menambah backend (mis. Supabase/PostgreSQL). Belum perlu
   selama pencatatan cukup dari satu perangkat.
@@ -110,6 +130,19 @@ repo di GitHub, dan alamat situsnya ikut berubah menjadi `https://timmywippy.git
 - **Workflow gagal di langkah build**
   → Buka log job **Build statis**, biasanya masalah TypeScript. Di komputer sendiri jalankan
   `npm run typecheck` dan `npm run build` dulu sampai bersih, baru push.
+- **Perubahan tidak muncul di situs**
+  → Cek tab **Actions** dulu (mungkin masih berjalan), lalu refresh dengan `Ctrl/Cmd + Shift + R`.
+  Halaman disimpan sementara sekitar 10 menit oleh GitHub.
 - **Data hilang setelah deploy baru**
   → Deploy tidak menghapus data (data ada di browser, bukan di server). Yang menghapus data adalah
   membersihkan data situs di browser. Pastikan selalu punya hasil ekspor .xlsx terakhir.
+
+## Hasil pengujian (9 Desember 2026)
+
+- `npm install` bersih, `npx tsc --noEmit` tanpa error, build statis sukses dengan dan tanpa `basePath`.
+- Halaman hasil build diuji di browser sungguhan untuk dua mode (akar situs dan `/web-app-keuangan/`):
+  isi contoh data, saldo benar (Bisnis Rp 6.600.000, Pribadi Rp 5.130.000, Total Rp 11.730.000),
+  tambah transaksi lewat form, data bertahan setelah halaman dimuat ulang, ekspor .xlsx (3 sheet:
+  Transaksi, Ringkasan, Per Kategori) dan CSV terunduh, tanpa error di konsol.
+- Situs live di GitHub Pages diuji lagi dari internet: halaman 200, semua aset `_next/static/*` 200,
+  dua kali deploy otomatis hijau, tanpa permintaan gagal.

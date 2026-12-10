@@ -1,18 +1,334 @@
 @import "tailwindcss";
 
+/* =========================================================================
+   Tema: token warna (terang & gelap) + kelas komponen dasar.
+   Nilai tema diambil dari pola visual yang dipakai dashboard modern:
+   latar off-white, kartu putih dengan garis tipis (bukan bayangan tebal),
+   satu warna aksen, angka bertipografi tabular (sejajar seperti di fintech).
+   ========================================================================= */
+
 :root {
-  color-scheme: light;
+  --bg: #f5f5f7;
+  --bg-aksen: radial-gradient(120% 80% at 10% -12%, #e8e8ff 0%, rgba(232, 232, 255, 0) 58%),
+    radial-gradient(90% 70% at 100% 0%, #e4fbf1 0%, rgba(228, 251, 241, 0) 52%);
+  --surface: #ffffff;
+  --surface-2: #fafafc;
+  --surface-3: #f1f1f5;
+  --border: #e7e7ee;
+  --border-kuat: #d7d7e2;
+  --text: #0e1015;
+  --text-lembut: #575b68;
+  --muted: #8b8f9c;
+  --brand: #5b57f5;
+  --brand-teks: #ffffff;
+  --brand-lembut: #eeedff;
+  --masuk: #0f9d6a;
+  --masuk-lembut: #e5f7ef;
+  --keluar: #e5484d;
+  --keluar-lembut: #fdeceb;
+  --waspada: #eb9a12;
+  --waspada-lembut: #fdf3e0;
+  --bayang: 0 1px 2px rgba(14, 16, 21, 0.04), 0 10px 30px -16px rgba(14, 16, 21, 0.18);
+  --bayang-kecil: 0 1px 2px rgba(14, 16, 21, 0.05);
 }
 
-html,
-body {
-  height: 100%;
+[data-theme="dark"] {
+  --bg: #0a0b0f;
+  --bg-aksen: radial-gradient(120% 80% at 8% -12%, #1d1c3c 0%, rgba(29, 28, 60, 0) 58%),
+    radial-gradient(90% 70% at 100% 0%, #06231c 0%, rgba(6, 35, 28, 0) 52%);
+  --surface: #121419;
+  --surface-2: #171920;
+  --surface-3: #1e212a;
+  --border: #262a34;
+  --border-kuat: #343a47;
+  --text: #f3f4f8;
+  --text-lembut: #a6adba;
+  --muted: #767d8b;
+  --brand: #8b87ff;
+  --brand-teks: #10101c;
+  --brand-lembut: #1f1e3f;
+  --masuk: #35d399;
+  --masuk-lembut: #0c2a22;
+  --keluar: #ff6b6f;
+  --keluar-lembut: #2c1417;
+  --waspada: #fbbf24;
+  --waspada-lembut: #2c2410;
+  --bayang: 0 1px 2px rgba(0, 0, 0, 0.45), 0 12px 34px -18px rgba(0, 0, 0, 0.8);
+  --bayang-kecil: 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 
-body {
-  background-color: #f8fafc;
-  color: #0f172a;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
-    "Noto Sans", sans-serif;
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--bg);
+    background-image: var(--bg-aksen);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+      Arial, "Noto Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--brand);
+    color: var(--brand-teks);
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* --- permukaan --- */
+  .kartu {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1.15rem;
+    box-shadow: var(--bayang-kecil);
+  }
+
+  .kartu-lunak {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+  }
+
+  .kartu-melayang {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1.15rem;
+    box-shadow: var(--bayang);
+  }
+
+  /* --- teks --- */
+  .label-kecil {
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .teks-lembut {
+    color: var(--text-lembut);
+  }
+
+  .teks-muted {
+    color: var(--muted);
+  }
+
+  /* Angka sejajar kolom (tabular). Dipakai untuk semua nominal uang. */
+  .angka {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  /* --- kendali --- */
+  .tombol-utama {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border-radius: 0.8rem;
+    background: var(--brand);
+    color: var(--brand-teks);
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.55rem 1rem;
+    box-shadow: var(--bayang-kecil);
+    transition: transform 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
+  }
+  .tombol-utama:hover {
+    filter: brightness(1.08);
+  }
+  .tombol-utama:active {
+    transform: translateY(1px) scale(0.995);
+  }
+  .tombol-utama:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: none;
+  }
+
+  .tombol-garis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border-radius: 0.8rem;
+    border: 1px solid var(--border-kuat);
+    background: var(--surface);
+    color: var(--text-lembut);
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.55rem 1rem;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  }
+  .tombol-garis:hover {
+    background: var(--surface-3);
+    color: var(--text);
+  }
+  .tombol-garis:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .tombol-halus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    border-radius: 0.65rem;
+    border: 1px solid transparent;
+    background: var(--surface-3);
+    color: var(--text-lembut);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.35rem 0.7rem;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .tombol-halus:hover {
+    color: var(--text);
+  }
+
+  .kolom-input {
+    width: 100%;
+    border-radius: 0.8rem;
+    border: 1px solid var(--border-kuat);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.875rem;
+    padding: 0.55rem 0.75rem;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .kolom-input::placeholder {
+    color: var(--muted);
+  }
+  .kolom-input:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 22%, transparent);
+  }
+
+  /* --- pil/badge --- */
+  .pil {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-radius: 999px;
+    padding: 0.15rem 0.55rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    white-space: nowrap;
+  }
+
+  .pil-masuk {
+    background: var(--masuk-lembut);
+    color: var(--masuk);
+  }
+  .pil-keluar {
+    background: var(--keluar-lembut);
+    color: var(--keluar);
+  }
+  .pil-brand {
+    background: var(--brand-lembut);
+    color: var(--brand);
+  }
+  .pil-netral {
+    background: var(--surface-3);
+    color: var(--text-lembut);
+  }
+  .pil-aktif {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  /* pilihan (select) ringkas untuk bilah filter */
+  .kolom-pilih {
+    border-radius: 0.7rem;
+    border: 1px solid var(--border-kuat);
+    background: var(--surface);
+    color: var(--text-lembut);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.35rem 0.55rem;
+    outline: none;
+    cursor: pointer;
+  }
+  .kolom-pilih:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 22%, transparent);
+  }
+}
+
+/* =========================================================================
+   Animasi kecil (island & kartu masuk)
+   ========================================================================= */
+
+@keyframes pulau-masuk {
+  0% {
+    opacity: 0;
+    transform: translateY(-1.15rem) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes muncul-naik {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes denyut-halus {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.animasi-pulau {
+  animation: pulau-masuk 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animasi-naik {
+  animation: muncul-naik 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animasi-denyut {
+  animation: denyut-halus 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animasi-pulau,
+  .animasi-naik,
+  .animasi-denyut {
+    animation: none;
+  }
 }

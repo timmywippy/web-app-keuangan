@@ -11,7 +11,9 @@ import {
   listTransactions,
   penyimpananTersedia,
   simpanTransaksi,
+  type KunciData,
 } from "../storage/localStore";
+import { GALAT_DEKRIPSI } from "../storage/localStore";
 
 export interface PakaiTransaksi {
   transactions: Transaction[];
@@ -21,16 +23,38 @@ export interface PakaiTransaksi {
   hapus: (id: string) => Promise<void>;
   isiContoh: () => Promise<void>;
   kosongkan: () => Promise<void>;
+  gantiDariCadangan: (transactions: Transaction[]) => Promise<boolean>;
+  bersihkanError: () => void;
 }
 
-/** Hook tunggal sebagai "otak" data: UI cukup memakai hook ini. */
-export function useTransactions(): PakaiTransaksi {
+function pesanError(err: unknown): string {
+  const kode = err instanceof Error ? err.message : "";
+  if (kode === GALAT_DEKRIPSI) {
+    return "Data terenkripsi tidak bisa dibuka. Kunci sekarang lalu buka lagi dengan passcode yang benar, atau pulihkan dari berkas cadangan .json.";
+  }
+  return "Gagal membaca data lokal di browser ini.";
+}
+
+/**
+ * Hook tunggal sebagai "otak" data: UI cukup memakai hook ini.
+ * Data baru dibaca ulang setiap kali `kunci`/`siapBaca` berubah (mis. setelah kunci dibuka).
+ */
+export function useTransactions(kunci: KunciData, siapBaca: boolean): PakaiTransaksi {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [siap, setSiap] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let aktif = true;
+    if (!siapBaca) {
+      setTransactions([]);
+      setSiap(false);
+      return () => {
+        aktif = false;
+      };
+    }
+
+    setSiap(false);
     (async () => {
       try {
         if (!penyimpananTersedia()) {
@@ -40,10 +64,10 @@ export function useTransactions(): PakaiTransaksi {
             );
           }
         }
-        const daftar = await listTransactions();
+        const daftar = await listTransactions(kunci);
         if (aktif) setTransactions(daftar);
-      } catch {
-        if (aktif) setError("Gagal membaca data lokal di browser ini.");
+      } catch (err) {
+        if (aktif) setError(pesanError(err));
       } finally {
         if (aktif) setSiap(true);
       }
@@ -51,45 +75,77 @@ export function useTransactions(): PakaiTransaksi {
     return () => {
       aktif = false;
     };
-  }, []);
+  }, [kunci, siapBaca]);
 
-  const simpan = useCallback(async (input: TransactionInput, id?: string) => {
-    try {
-      const daftar = await simpanTransaksi({ ...input, ...(id ? { id } : {}) });
-      setTransactions(daftar);
-      setError(null);
-    } catch {
-      setError("Gagal menyimpan transaksi. Coba lagi.");
-    }
-  }, []);
+  const simpan = useCallback(
+    async (input: TransactionInput, id?: string) => {
+      try {
+        const daftar = await simpanTransaksi({ ...input, ...(id ? { id } : {}) }, kunci);
+        setTransactions(daftar);
+        setError(null);
+      } catch {
+        setError("Gagal menyimpan transaksi. Coba lagi.");
+      }
+    },
+    [kunci],
+  );
 
-  const hapus = useCallback(async (id: string) => {
-    try {
-      setTransactions(await hapusTransaksi(id));
-      setError(null);
-    } catch {
-      setError("Gagal menghapus transaksi. Coba lagi.");
-    }
-  }, []);
+  const hapus = useCallback(
+    async (id: string) => {
+      try {
+        setTransactions(await hapusTransaksi(id, kunci));
+        setError(null);
+      } catch {
+        setError("Gagal menghapus transaksi. Coba lagi.");
+      }
+    },
+    [kunci],
+  );
 
   const isiContoh = useCallback(async () => {
     try {
       const data = contohTransaksi().map((item) => buatTransaksi(item));
-      setTransactions(await gantiSemua(data));
+      setTransactions(await gantiSemua(data, kunci));
       setError(null);
     } catch {
       setError("Gagal mengisi contoh data.");
     }
-  }, []);
+  }, [kunci]);
 
   const kosongkan = useCallback(async () => {
     try {
-      setTransactions(await kosongkanSemua());
+      setTransactions(await kosongkanSemua(kunci));
       setError(null);
     } catch {
       setError("Gagal mengosongkan data.");
     }
-  }, []);
+  }, [kunci]);
 
-  return { transactions, siap, error, simpan, hapus, isiContoh, kosongkan };
+  const gantiDariCadangan = useCallback(
+    async (data: Transaction[]) => {
+      try {
+        setTransactions(await gantiSemua(data, kunci));
+        setError(null);
+        return true;
+      } catch {
+        setError("Gagal memulihkan data dari berkas cadangan.");
+        return false;
+      }
+    },
+    [kunci],
+  );
+
+  const bersihkanError = useCallback(() => setError(null), []);
+
+  return {
+    transactions,
+    siap,
+    error,
+    simpan,
+    hapus,
+    isiContoh,
+    kosongkan,
+    gantiDariCadangan,
+    bersihkanError,
+  };
 }

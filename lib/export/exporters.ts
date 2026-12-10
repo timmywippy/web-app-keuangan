@@ -162,3 +162,35 @@ export function rentangTanggal(transactions: Transaction[]): string {
   if (awal === akhir) return formatTanggal(awal);
   return `${formatTanggal(awal)} - ${formatTanggal(akhir)}`;
 }
+
+// ------------------------------------------------- cadangan .json (restore)
+
+export interface CadanganJson {
+  aplikasi: "keuangan-bisnis-pribadi";
+  versi: 1;
+  diekspor: string;
+  transaksi: Transaction[];
+}
+
+/**
+ * Cadangan .json: berisi data apa adanya (sudah didekripsi) supaya bisa dipulihkan
+ * di browser lain atau setelah data lokal terhapus. Simpan berkas ini di tempat aman,
+ * karena isinya tidak terkunci.
+ */
+export function bangunCadanganJson(transactions: Transaction[]): string {
+  const isi: CadanganJson = {
+    aplikasi: "keuangan-bisnis-pribadi",
+    versi: 1,
+    diekspor: new Date().toISOString(),
+    transaksi: urutEkspor(transactions),
+  };
+  return JSON.stringify(isi, null, 2);
+}
+
+export function unduhCadanganJson(transactions: Transaction[]): void {
+  unduhBlob(
+    [bangunCadanganJson(transactions)],
+    "application/json;charset=utf-8;",
+    namaBerkas("json"),
+  );
+}

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { useToast } from "@/lib/ui/toast";
 
-type Panel = "tutup" | "aktifkan" | "ganti" | "matikan" | "reset";
+type Panel = "tutup" | "aktifkan" | "ganti" | "matikan" | "reset" | "kode" | "baru";
 
 const MIN = 6;
 const MAKS = 12;
@@ -19,6 +19,10 @@ export default function KeamananPanel() {
     matikanPasscode,
     perbaruiPetunjuk,
     lupakanSemua,
+    masukLewatKode,
+    punyaPemulihan,
+    aturPasscodeBaru,
+    buatKodePemulihanBaru,
     pesan: pesanAuth,
   } = useAuth();
   const { pesan } = useToast();
@@ -78,9 +82,47 @@ export default function KeamananPanel() {
     if (berhasil) {
       bersihkan();
       setPanel("tutup");
-      pesan("Passcode diganti", { nada: "sukses", detail: "data dienkripsi ulang" });
+      pesan("Passcode diganti", { nada: "sukses", detail: "kode pemulihan baru dibuat" });
     } else {
       setGalat(pesanAuth ?? "Gagal mengganti passcode.");
+    }
+  }
+
+  async function simpanKodePemulihan() {
+    if (!lama) {
+      setGalat("Masukkan passcode untuk membuat kode pemulihan.");
+      return;
+    }
+    setSibuk(true);
+    const berhasil = await buatKodePemulihanBaru(lama);
+    setSibuk(false);
+    if (berhasil) {
+      bersihkan();
+      setPanel("tutup");
+      pesan("Kode pemulihan baru dibuat", { nada: "sukses", detail: "tampil sekali" });
+    } else {
+      setGalat(pesanAuth ?? "Passcode salah.");
+    }
+  }
+
+  async function simpanPasscodeBaru() {
+    if (baru.length < MIN) {
+      setGalat(`Passcode baru minimal ${MIN} angka.`);
+      return;
+    }
+    if (baru !== ulang) {
+      setGalat("Ulangi passcode baru belum sama.");
+      return;
+    }
+    setSibuk(true);
+    const berhasil = await aturPasscodeBaru(baru);
+    setSibuk(false);
+    if (berhasil) {
+      bersihkan();
+      setPanel("tutup");
+      pesan("Passcode baru aktif", { nada: "sukses", detail: "data dienkripsi ulang" });
+    } else {
+      setGalat(pesanAuth ?? "Gagal membuat passcode baru.");
     }
   }
 
@@ -122,7 +164,7 @@ export default function KeamananPanel() {
       </p>
 
       {aktif ? (
-        <dl className="mt-3 grid grid-cols-2 gap-2 text-[11px]">
+        <dl className="mt-3 grid grid-cols-2 gap-2 text-[11px] sm:grid-cols-3">
           <div className="kartu-lunak px-3 py-2">
             <dt className="teks-muted">Panjang passcode</dt>
             <dd className="angka font-semibold">{pengaturan?.panjang} angka</dd>
@@ -133,7 +175,34 @@ export default function KeamananPanel() {
               {pengaturan?.kunciOtomatisMenit ? `${pengaturan.kunciOtomatisMenit} menit` : "Tidak pernah"}
             </dd>
           </div>
+          <div className="kartu-lunak px-3 py-2">
+            <dt className="teks-muted">Kode pemulihan</dt>
+            <dd className="font-semibold">{punyaPemulihan ? "Aktif" : "Belum ada"}</dd>
+          </div>
         </dl>
+      ) : null}
+
+      {masukLewatKode ? (
+        <div
+          className="mt-3 rounded-xl px-3.5 py-3 text-[11px] leading-relaxed"
+          style={{ background: "var(--waspada-lembut)", color: "var(--waspada)" }}
+        >
+          <p className="font-semibold">Kamu masuk lewat kode pemulihan.</p>
+          <p className="mt-1">
+            Passcode lama tidak diketahui, jadi aplikasi menawarkan membuat passcode baru. Kode
+            pemulihan yang kamu pakai tetap berlaku setelah itu.
+          </p>
+          <button
+            type="button"
+            className="tombol-garis mt-2 w-full"
+            onClick={() => {
+              bersihkan();
+              setPanel("baru");
+            }}
+          >
+            Buat passcode baru
+          </button>
+        </div>
       ) : null}
 
       {aktif ? (
@@ -313,6 +382,92 @@ export default function KeamananPanel() {
         </div>
       ) : null}
 
+      {panel === "kode" ? (
+        <div className="mt-3 space-y-2 rounded-xl border p-3" style={{ borderColor: "var(--border)" }}>
+          <p className="text-[11px] font-semibold">
+            {punyaPemulihan ? "Buat kode pemulihan baru" : "Buat kode pemulihan"}
+          </p>
+          <p className="text-[11px] teks-lembut">
+            Kode baru tampil sekali dan hanya bisa dipakai di browser ini. Kalau kode pemulihan lama
+            masih ada, kode itulah yang berhenti berlaku setelah kode baru dibuat.
+          </p>
+          <input
+            className="kolom-input angka"
+            placeholder="Passcode sekarang"
+            inputMode="numeric"
+            maxLength={MAKS}
+            value={lama}
+            onChange={(event) => setLama(event.target.value.replace(/\D/g, ""))}
+          />
+          <div className="flex gap-2">
+            <button
+              type="button"
+              className="tombol-utama flex-1"
+              disabled={sibuk}
+              onClick={() => void simpanKodePemulihan()}
+            >
+              {sibuk ? "Menyiapkan…" : "Buat kode pemulihan"}
+            </button>
+            <button
+              type="button"
+              className="tombol-garis"
+              onClick={() => {
+                bersihkan();
+                setPanel("tutup");
+              }}
+            >
+              Batal
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      {panel === "baru" ? (
+        <div className="mt-3 space-y-2 rounded-xl border p-3" style={{ borderColor: "var(--border)" }}>
+          <p className="text-[11px] font-semibold">Buat passcode baru (tanpa passcode lama)</p>
+          <input
+            className="kolom-input angka"
+            placeholder={`Passcode baru (${MIN}-${MAKS} angka)`}
+            inputMode="numeric"
+            maxLength={MAKS}
+            value={baru}
+            onChange={(event) => setBaru(event.target.value.replace(/\D/g, ""))}
+          />
+          <input
+            className="kolom-input angka"
+            placeholder="Ulangi passcode baru"
+            inputMode="numeric"
+            maxLength={MAKS}
+            value={ulang}
+            onChange={(event) => setUlang(event.target.value.replace(/\D/g, ""))}
+          />
+          <div className="flex gap-2">
+            <button
+              type="button"
+              className="tombol-utama flex-1"
+              disabled={sibuk}
+              onClick={() => void simpanPasscodeBaru()}
+            >
+              {sibuk ? "Menyimpan…" : "Simpan passcode baru"}
+            </button>
+            <button
+              type="button"
+              className="tombol-garis"
+              onClick={() => {
+                bersihkan();
+                setPanel("tutup");
+              }}
+            >
+              Batal
+            </button>
+          </div>
+          <p className="text-[11px] teks-muted">
+            Dipakai kalau passcode lama sudah lupa dan kamu masuk lewat kode pemulihan. Data
+            dienkripsi ulang dengan kunci baru, tanpa kehilangan catatan.
+          </p>
+        </div>
+      ) : null}
+
       {panel === "reset" ? (
         <div className="mt-3 space-y-2 rounded-xl border p-3" style={{ borderColor: "var(--keluar)" }}>
           <p className="text-[11px]" style={{ color: "var(--keluar)" }}>
@@ -357,6 +512,18 @@ export default function KeamananPanel() {
           {aktif ? (
             <button type="button" className="tombol-garis" onClick={() => setPanel("ganti")}>
               Ganti passcode
+            </button>
+          ) : null}
+          {aktif ? (
+            <button
+              type="button"
+              className="tombol-garis"
+              onClick={() => {
+                bersihkan();
+                setPanel("kode");
+              }}
+            >
+              {punyaPemulihan ? "Buat kode pemulihan baru" : "Buat kode pemulihan"}
             </button>
           ) : null}
           {aktif ? (

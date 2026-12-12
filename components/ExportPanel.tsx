@@ -19,6 +19,8 @@ import { useToast } from "@/lib/ui/toast";
 interface Props {
   /** Seluruh transaksi yang tersimpan. */
   semua: Transaction[];
+  /** Dipanggil setelah cadangan .json jadi, untuk memperbarui pengingat cadangan. */
+  onCadanganEkspor?: (jumlah: number) => void;
   /** Transaksi yang sedang tampil di daftar (sudah kena filter). */
   tampil: Transaction[];
   onIsiContoh: () => Promise<void>;
@@ -44,6 +46,7 @@ export default function ExportPanel({
   onIsiContoh,
   onKosongkan,
   onPulihkan,
+  onCadanganEkspor,
 }: Props) {
   const { pesan } = useToast();
   const [sedangEkspor, setSedangEkspor] = useState<"xlsx" | "csv" | "json" | null>(null);
@@ -104,6 +107,7 @@ export default function ExportPanel({
     try {
       unduhCadanganJson(semua);
       setTerakhir(nama);
+      onCadanganEkspor?.(semua.length);
       pesan("Cadangan .json dibuat", { nada: "info", detail: "bisnis + pribadi" });
     } catch {
       pesan("Gagal membuat cadangan", { nada: "bahaya" });

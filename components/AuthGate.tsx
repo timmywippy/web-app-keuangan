@@ -4,9 +4,10 @@ import { AuthProvider, useAuth } from "@/lib/auth/AuthContext";
 import { ToastProvider } from "@/lib/ui/toast";
 import LockScreen from "./LockScreen";
 import FinanceApp from "./FinanceApp";
+import KodePemulihanDialog from "./KodePemulihanDialog";
 
 function Isi() {
-  const { status } = useAuth();
+  const { status, kodePemulihanBaru, konfirmasiKodePemulihan } = useAuth();
 
   if (status === "memuat") {
     return (
@@ -14,6 +15,12 @@ function Isi() {
         <span className="animasi-denyut text-xs teks-muted">Menyiapkan aplikasi…</span>
       </main>
     );
+  }
+
+  // Kode pemulihan baru menutup layar lain sampai pengguna mengaku sudah menyimpannya:
+  // aplikasi hanya menyimpan verifiernya, jadi kode ini benar-benar sekali tampil.
+  if (kodePemulihanBaru) {
+    return <KodePemulihanDialog kode={kodePemulihanBaru} onSelesai={konfirmasiKodePemulihan} />;
   }
 
   if (status === "terbuka") return <FinanceApp />;

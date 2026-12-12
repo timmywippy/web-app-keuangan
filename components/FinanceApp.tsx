@@ -1,12 +1,20 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Book, Transaction, TransactionInput, TxType } from "@/lib/types";
 import { BOOKS, BOOK_LABEL, TYPE_LABEL } from "@/lib/types";
 import { daftarBulan, FILTER_AWAL, ringkas, terapkanFilter, urutTampilan } from "@/lib/summary";
 import { formatBulan, formatRupiah, geserHari, todayISO } from "@/lib/format";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { useTransactions } from "@/lib/store/useTransactions";
+import { unduhCadanganJson } from "@/lib/export/exporters";
+import {
+  bacaStatusCadangan,
+  catatCadangan,
+  cekPengingatCadangan,
+  tundaPengingat,
+  type StatusCadangan,
+} from "@/lib/cadangan/pengingat";
 import { useToast } from "@/lib/ui/toast";
 import HeroSaldo from "./HeroSaldo";
 import BalanceCards from "./BalanceCards";
@@ -15,6 +23,7 @@ import TransactionTimeline from "./TransactionTimeline";
 import TransactionTable from "./TransactionTable";
 import ExportPanel from "./ExportPanel";
 import KeamananPanel from "./KeamananPanel";
+import PengingatCadangan from "./PengingatCadangan";
 import ThemeToggle from "./ThemeToggle";
 
 type FilterBuku = Book | "semua";
@@ -58,6 +67,7 @@ export default function FinanceApp() {
   const [filterBulan, setFilterBulan] = useState<string>(FILTER_AWAL.bulan);
   const [cari, setCari] = useState<string>("");
   const [tampilan, setTampilan] = useState<Tampilan>("garis");
+  const [statusCadangan, setStatusCadangan] = useState<StatusCadangan | null>(null);
 
   const ringkasan = useMemo(() => ringkas(transactions), [transactions]);
   const bulanTersedia = useMemo(() => daftarBulan(transactions), [transactions]);
@@ -86,6 +96,40 @@ export default function FinanceApp() {
     },
     [pesan, simpan, spark],
   );
+
+  // Pengingat cadangan dibaca setelah komponen hidup di browser (bukan saat prerender),
+  // supaya tidak ada ketidakcocokan tampilan.
+  useEffect(() => {
+    setStatusCadangan(bacaStatusCadangan());
+  }, []);
+
+  const infoCadangan = useMemo(
+    () =>
+      statusCadangan
+        ? cekPengingatCadangan(statusCadangan, transactions.length)
+        : { tampil: false, terlambat: false, judul: "", pesan: "" },
+    [statusCadangan, transactions.length],
+  );
+
+  const tanganiCadanganEkspor = useCallback((jumlah: number) => {
+    setStatusCadangan(catatCadangan(jumlah));
+  }, []);
+
+  const tanganiEksporCadangan = useCallback(() => {
+    if (transactions.length === 0) return;
+    try {
+      unduhCadanganJson(transactions);
+      setStatusCadangan(catatCadangan(transactions.length));
+      pesan("Cadangan .json dibuat", { nada: "info", detail: "bisnis + pribadi" });
+    } catch {
+      pesan("Gagal membuat cadangan", { nada: "bahaya" });
+    }
+  }, [transactions, pesan]);
+
+  const tanganiTundaCadangan = useCallback(() => {
+    setStatusCadangan(tundaPengingat());
+    pesan("Pengingat cadangan ditunda", { nada: "info", detail: "7 hari" });
+  }, [pesan]);
 
   const tanganiIsiContoh = useCallback(async () => {
     await isiContoh();
@@ -186,6 +230,14 @@ export default function FinanceApp() {
 
         <BalanceCards ringkasan={ringkasan} />
 
+        {infoCadangan.tampil ? (
+          <PengingatCadangan
+            info={infoCadangan}
+            onEkspor={tanganiEksporCadangan}
+            onTunda={tanganiTundaCadangan}
+          />
+        ) : null}
+
         <div className="grid gap-4 lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] lg:items-start">
           <div className="space-y-4">
             <TransactionForm
@@ -199,6 +251,7 @@ export default function FinanceApp() {
               onIsiContoh={tanganiIsiContoh}
               onKosongkan={tanganiKosongkan}
               onPulihkan={tanganiPulihkan}
+              onCadanganEkspor={tanganiCadanganEkspor}
             />
             <KeamananPanel />
           </div>

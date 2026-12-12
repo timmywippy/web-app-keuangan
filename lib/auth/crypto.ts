@@ -10,6 +10,10 @@
  * 3. Saat membuka kunci, passcode yang diketik diturunkan ulang dengan salt yang sama,
  *    lalu hash-nya dibandingkan dengan verifier. Cocok => kunci dipakai untuk mendekripsi data.
  *
+ * 4. Jalur alternatif: kode pemulihan memakai PBKDF2 dengan SALT TERPISAH dan membungkus
+ *    kunci data di atas (`lib/auth/kodePemulihan.ts`), jadi kode itu bisa membuka data
+ *    tanpa passcode. Rinciannya ada di README.
+ *
  * Catatan: passcode aslinya tidak pernah disimpan. Namun karena semuanya jalan di browser,
  * penyerang yang menguasai perangkat tetap bisa mencoba menebak passcode secara offline
  * (brute force). Iterasi PBKDF2 yang tinggi membuatnya mahal, tapi bukan mustahil.
@@ -66,9 +70,13 @@ export function bytesDariBase64(teks: string): Uint8Array<ArrayBuffer> {
   return hasil;
 }
 
+/** Byte acak dari sumber kripto browser (dipakai juga untuk membuat kode pemulihan). */
+export function byteAcak(panjang: number): Uint8Array<ArrayBuffer> {
+  return webCrypto().getRandomValues(new Uint8Array(panjang));
+}
+
 export function saltAcak(panjang = PANJANG_SALT): string {
-  const bytes = webCrypto().getRandomValues(new Uint8Array(panjang));
-  return base64Dari(bytes);
+  return base64Dari(byteAcak(panjang));
 }
 
 // ------------------------------------------------------- turunkan kunci
@@ -76,11 +84,19 @@ export function saltAcak(panjang = PANJANG_SALT): string {
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
-export async function turunkanKunci(
+export interface HasilKunciMentah extends HasilKunci {
+  /**
+   * Kunci mentah dalam base64. Dipakai sekejap untuk membungkus kunci data ke kode pemulihan;
+   * jangan pernah disimpan apa adanya di localStorage.
+   */
+  mentah: string;
+}
+
+export async function turunkanKunciMentah(
   passcode: string,
   saltB64: string,
   iterasi: number = ITERASI_PBKDF2,
-): Promise<HasilKunci> {
+): Promise<HasilKunciMentah> {
   const c = webCrypto();
   const bahan = await c.subtle.importKey("raw", encoder.encode(passcode), "PBKDF2", false, [
     "deriveBits",
@@ -90,13 +106,30 @@ export async function turunkanKunci(
     bahan,
     256,
   );
-  const mentah = new Uint8Array(bit);
-  const key = await c.subtle.importKey("raw", mentah, { name: "AES-GCM" }, false, [
+  const bitKunci = new Uint8Array(bit);
+  const key = await c.subtle.importKey("raw", bitKunci, { name: "AES-GCM" }, false, [
     "encrypt",
     "decrypt",
   ]);
-  const cap = await c.subtle.digest("SHA-256", mentah);
-  return { key, verifier: base64Dari(new Uint8Array(cap)) };
+  const cap = await c.subtle.digest("SHA-256", bitKunci);
+  return { key, verifier: base64Dari(new Uint8Array(cap)), mentah: base64Dari(bitKunci) };
+}
+
+export async function turunkanKunci(
+  passcode: string,
+  saltB64: string,
+  iterasi: number = ITERASI_PBKDF2,
+): Promise<HasilKunci> {
+  const { key, verifier } = await turunkanKunciMentah(passcode, saltB64, iterasi);
+  return { key, verifier };
+}
+
+/** Impor kembali byte kunci AES-GCM (mis. kunci data hasil membuka kode pemulihan). */
+export async function imporKunciAes(mentahB64: string): Promise<CryptoKey> {
+  return webCrypto().subtle.importKey("raw", bytesDariBase64(mentahB64), { name: "AES-GCM" }, false, [
+    "encrypt",
+    "decrypt",
+  ]);
 }
 
 // ------------------------------------------------------------- enkripsi

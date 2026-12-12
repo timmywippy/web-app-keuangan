@@ -3,10 +3,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { PANJANG_PASSCODE_MAKS, PANJANG_PASSCODE_MIN } from "@/lib/auth/authStore";
+import {
+  PANJANG_KODE,
+  kodeLengkap,
+  kodeTerbaca,
+  rapikanKode,
+} from "@/lib/auth/kodePemulihan";
 import { normalkanDaftar } from "@/lib/storage/localStore";
 import type { Transaction } from "@/lib/types";
 
-type Mode = "atur" | "buka" | "pulih";
+type Mode = "atur" | "buka" | "pulih" | "kode";
 
 function Titik({ terisi }: { terisi: boolean }) {
   return (
@@ -76,9 +82,14 @@ export default function LockScreen() {
     pulihkanCadangan,
     lanjutTanpaPasscode,
     bersihkanPesan,
+    bukaDenganKodePemulihan,
   } = useAuth();
 
-  const mode: Mode = status === "belum-diatur" ? "atur" : pengaturan ? "buka" : "pulih";
+  const modeDasar: Mode = status === "belum-diatur" ? "atur" : pengaturan ? "buka" : "pulih";
+  const [masukKode, setMasukKode] = useState(false);
+  /** Layar masuk dengan kode pemulihan hanya relevan kalau browser menyimpan jalur pemulihan. */
+  const adaJalurKode = Boolean(pengaturan?.pemulihan);
+  const mode: Mode = masukKode && modeDasar === "buka" ? "kode" : modeDasar;
 
   const [pin, setPin] = useState("");
   const [konfirmasi, setKonfirmasi] = useState("");
@@ -89,6 +100,8 @@ export default function LockScreen() {
   const [lokal, setLokal] = useState<string | null>(null);
   const [tampilPetunjuk, setTampilPetunjuk] = useState(false);
   const [konfirmasiReset, setKonfirmasiReset] = useState(false);
+  const [kode, setKode] = useState("");
+  const [sibukKode, setSibukKode] = useState(false);
   const [namaBerkas, setNamaBerkas] = useState<string | null>(null);
   const berkasRef = useRef<HTMLInputElement | null>(null);
 
@@ -137,6 +150,11 @@ export default function LockScreen() {
   useEffect(() => {
     function padaTombol(event: KeyboardEvent) {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
+      // Layar kode pemulihan punya kolom teksnya sendiri, dan mengetik di kolom teks
+      // (mis. petunjuk passcode) tidak boleh ikut masuk ke deret angka passcode.
+      if (mode === "kode") return;
+      const sasaran = event.target as HTMLElement | null;
+      if (sasaran && (sasaran.tagName === "INPUT" || sasaran.tagName === "TEXTAREA")) return;
       if (/^[0-9]$/.test(event.key)) {
         tambahAngka(event.key);
       } else if (event.key === "Backspace") {
@@ -195,14 +213,37 @@ export default function LockScreen() {
     }
   }
 
+  async function tanganiKode() {
+    setLokal(null);
+    if (!kodeLengkap(kode)) {
+      setLokal("Kode pemulihan harus 12 karakter (boleh pakai tanda hubung).");
+      return;
+    }
+    setSibukKode(true);
+    const berhasil = await bukaDenganKodePemulihan(kode);
+    setSibukKode(false);
+    if (berhasil) {
+      setKode("");
+      setMasukKode(false);
+    }
+  }
+
   const judul =
-    mode === "atur" ? "Buat passcode" : mode === "buka" ? "Buka kunci" : "Data terkunci tanpa kunci";
+    mode === "atur"
+      ? "Buat passcode"
+      : mode === "buka"
+        ? "Buka kunci"
+        : mode === "kode"
+          ? "Masuk dengan kode pemulihan"
+          : "Data terkunci tanpa kunci";
   const subjudul =
     mode === "atur"
       ? "Passcode ini mengunci aplikasi sekaligus mengenkripsi data di browser ini. Hanya tersimpan di perangkat ini."
       : mode === "buka"
         ? "Masukkan passcode untuk membuka catatan keuanganmu."
-        : "";
+        : mode === "kode"
+          ? "Ketik kode pemulihan 12 karakter yang muncul saat passcode dibuat."
+          : "";
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center px-4 py-10">
@@ -237,6 +278,21 @@ export default function LockScreen() {
             <p className="mt-4 rounded-xl px-3 py-2 text-xs" style={{ background: "var(--masuk-lembut)", color: "var(--masuk)" }}>
               {namaBerkas}
             </p>
+          ) : null}
+
+          {mode === "atur" ? (
+            <div
+              className="mt-4 rounded-xl px-3.5 py-3 text-[11px] leading-relaxed"
+              style={{ background: "var(--waspada-lembut)", color: "var(--waspada)" }}
+            >
+              <p className="font-semibold">Passcode tidak bisa dipulihkan.</p>
+              <p className="mt-1">
+                Tidak ada server yang menyimpan passcode-mu, jadi kalau lupa nanti data di browser ini
+                terkunci. Dua penyelamatnya: berkas cadangan <span className="angka">.json</span> yang
+                pernah kamu ekspor, dan kode pemulihan yang muncul tepat setelah passcode dibuat.
+                Simpan kode itu sebelum menutup layar.
+              </p>
+            </div>
           ) : null}
 
           {mode === "pulih" ? (
@@ -280,7 +336,65 @@ export default function LockScreen() {
             </div>
           ) : null}
 
-          {mode !== "pulih" ? (
+          {mode === "kode" ? (
+            <div className="mt-5 space-y-3">
+              <label className="block">
+                <span className="label-kecil">Kode pemulihan (12 karakter)</span>
+                <input
+                  className="kolom-input angka mt-1.5 text-center tracking-[0.12em]"
+                  value={kodeTerbaca(kode)}
+                  placeholder="XXXX-XXXX-XXXX"
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  spellCheck={false}
+                  maxLength={PANJANG_KODE + 2}
+                  onChange={(event) => {
+                    bersihkanPesan();
+                    setLokal(null);
+                    setKode(rapikanKode(event.target.value).slice(0, PANJANG_KODE));
+                  }}
+                />
+              </label>
+              <button
+                type="button"
+                className="tombol-utama w-full"
+                disabled={sibukKode || !kodeLengkap(kode)}
+                onClick={() => void tanganiKode()}
+              >
+                {sibukKode ? "Membuka…" : "Buka dengan kode"}
+              </button>
+              <button
+                type="button"
+                className="tombol-garis w-full"
+                onClick={() => {
+                  setLokal(null);
+                  setMasukKode(false);
+                }}
+              >
+                Kembali ke passcode
+              </button>
+              <p className="text-[11px] teks-lembut">
+                Kode pemulihan juga bisa dipakai untuk membuat passcode baru tanpa kehilangan data.
+                Kalau kode ini ikut hilang, tinggal pulihkan dari cadangan{" "}
+                <span className="angka">.json</span> atau reset lalu mulai dari nol.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" className="tombol-halus" onClick={() => berkasRef.current?.click()}>
+                  Pulihkan dari .json
+                </button>
+                <button
+                  type="button"
+                  className="tombol-halus"
+                  style={{ background: "var(--keluar-lembut)", color: "var(--keluar)" }}
+                  onClick={() => void lupakanSemua()}
+                >
+                  Lupakan &amp; reset
+                </button>
+              </div>
+            </div>
+          ) : null}
+
+          {mode !== "pulih" && mode !== "kode" ? (
             <>
               <div
                 className="mt-6 flex items-center justify-center gap-2.5"
@@ -322,10 +436,12 @@ export default function LockScreen() {
                   {tampilPetunjuk || !pengaturan?.petunjuk ? (
                     tampilPetunjuk ? (
                       <div className="kartu-lunak p-3 text-[11px] teks-lembut">
-                        Passcode tidak bisa dipulihkan (tidak ada server yang menyimpannya). Kalau lupa,
-                        satu-satunya jalan adalah hapus data lokal lalu pulihkan dari berkas cadangan{" "}
-                        <span className="angka">.json</span> atau <span className="angka">.xlsx</span>.
-                        <div className="mt-2 flex gap-2">
+                        Passcode tidak bisa dipulihkan (tidak ada server yang menyimpannya). Penyelamatmu
+                        hanya berkas cadangan <span className="angka">.json</span> yang pernah diekspor
+                        {adaJalurKode
+                          ? ", dan kode pemulihan yang kamu simpan."
+                          : ". Passcode ini dibuat sebelum jalur kode pemulihan ada, jadi kodenya belum tersedia: buat lewat panel Keamanan setelah berhasil masuk."}
+                        <div className="mt-2 flex flex-wrap gap-2">
                           <button type="button" className="tombol-halus" onClick={() => berkasRef.current?.click()}>
                             Pulihkan dari .json
                           </button>
@@ -349,6 +465,19 @@ export default function LockScreen() {
                   >
                     {sibuk ? "Membuka…" : "Buka"}
                   </button>
+                  {adaJalurKode ? (
+                    <button
+                      type="button"
+                      className="tombol-garis w-full"
+                      onClick={() => {
+                        bersihkanPesan();
+                        setLokal(null);
+                        setMasukKode(true);
+                      }}
+                    >
+                      Masuk dengan kode pemulihan
+                    </button>
+                  ) : null}
                 </div>
               ) : (
                 <div className="mt-4 space-y-3">

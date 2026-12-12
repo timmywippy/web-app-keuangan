@@ -11,7 +11,7 @@ Karena aplikasi ini static export di GitHub Pages dan datanya local-first di bro
 - **Kunci diturunkan** dengan PBKDF2-SHA256 (210.000 iterasi, salt 16 byte) → kunci AES-GCM 256-bit. Verifikasi passcode membandingkan verifier dengan perbandingan waktu tetap.
 - **Data ikut dienkripsi.** Begitu passcode aktif, seluruh catatan ditulis ke `keuangan-bisnis-pribadi:v1` sebagai amplop `{v:2, enc:"AES-GCM", iv, ct}`. Data lama berbentuk array polos **dimigrasi otomatis** (dienkripsi saat unlock/aktivasi), jadi tidak ada data yang hilang.
 - **Sesi hanya di memori.** Kunci hidup di React state; muat ulang halaman = terkunci lagi. Ada auto-lock saat idle dan tombol "Kunci sekarang".
-- **Kalau lupa passcode**, data tidak bisa dibuka (memang begitu enkripsi). Jalur amannya: pulihkan dari **cadangan .json** atau reset. Kalau file pengaturan auth hilang sementara data masih terenkripsi, aplikasi masuk **mode pemulihan** (bukan layar kunci tanpa jalan keluar).
+- **Kalau lupa passcode**, data tidak bisa dibuka lewat passcode (memang begitu enkripsi). Sejak 12 Des 2026 ada **kode pemulihan sekali-tampil** (dibuat bersamaan dengan passcode) yang bisa membuka data lokal atau dipakai membuat passcode baru, plus jalur lama: pulihkan dari **cadangan .json** atau reset. Kalau file pengaturan auth hilang sementara data masih terenkripsi, aplikasi masuk **mode pemulihan** (bukan layar kunci tanpa jalan keluar).
 - Ganti/matikan passcode ada di panel **Keamanan** (ganti = enkripsi ulang dengan kunci baru; matikan = data kembali plaintext dan harus memasukkan passcode dulu).
 - Web Crypto butuh HTTPS yang aman (GitHub Pages & localhost sudah aman). Kalau browser tidak mendukung, aplikasi menawarkan "lanjut tanpa passcode".
 
@@ -30,7 +30,7 @@ Trade-off yang dipilih: ini bukan autentikasi multi-pengguna sungguhan — siapa
 - Tetap semua bahasa Indonesia, tetap static export (`output: "export"`, `basePath` dari `NEXT_PUBLIC_BASE_PATH`).
 - Dua tampilan daftar: **Garis waktu** (default) dan **Tabel**, ditambah filter buku/tipe/bulan + pencarian.
 - Ekspor Excel/CSV sekarang bisa **dipilih per buku** (Keduanya / hanya Bisnis / hanya Pribadi) — lihat bagian 4 — plus **cadangan .json** dan pemulihan dari `.json`.
-- Berkas baru utama: `lib/auth/{crypto,authStore,AuthContext}`, `lib/storage/localStore.ts` (sadar-enkripsi), `lib/store/useTransactions.ts`, `lib/ui/toast.tsx`, `lib/buffer.ts`, dan komponen `AuthGate`, `LockScreen`, `KeamananPanel`, `HeroSaldo`, `BalanceCards`, `BufferBar`, `TransactionTimeline`, `TransactionTable`, `ExportPanel`, `ThemeToggle`, `FinanceApp`.
+- Berkas baru utama: `lib/auth/{crypto,authStore,kodePemulihan,AuthContext}`, `lib/cadangan/pengingat.ts`, `lib/storage/localStore.ts` (sadar-enkripsi), `lib/store/useTransactions.ts`, `lib/ui/toast.tsx`, `lib/buffer.ts`, dan komponen `AuthGate`, `LockScreen`, `KodePemulihanDialog`, `KeamananPanel`, `PengingatCadangan`, `HeroSaldo`, `BalanceCards`, `BufferBar`, `TransactionTimeline`, `TransactionTable`, `ExportPanel`, `ThemeToggle`, `FinanceApp`.
 - Kunci penyimpanan tetap sama (`keuangan-bisnis-pribadi:v1`), jadi data pengguna lama langsung terbaca.
 
 ## 4. Ekspor per buku (pembaruan 10 Des 2026)
@@ -71,3 +71,26 @@ Panel **Ekspor & data** kini punya tiga pilihan buku: **Keduanya**, **Bisnis**, 
 4. Tunggu ±1 menit, GitHub Actions menjalankan `npm ci && npm run build` dengan `NEXT_PUBLIC_BASE_PATH=/web-app-keuangan` lalu mem-publish ke Pages. Cek https://timmywippy.github.io/web-app-keuangan/ — kalau masih versi lama, buka dengan `?v=2` atau hard refresh (aspek cache).
 5. Kalau mengubah fitur ekspor, pakai satu tipe `CakupanEkspor` ("gabungan" | Book) yang sama di `lib/export/exporters.ts` (nama berkas + isi berkas) dan `components/ExportPanel.tsx` (UI), supaya pilihan di layar dan isi berkas tidak pernah beda.
 6. Catatan penting: data pengguna terikat pada **alamat situs** (localStorage per-origin). Pindah domain berarti perlu ekspor/impor cadangan `.json`.
+
+## 8. Kode pemulihan, peringatan lupa passcode, pengingat cadangan (12 Des 2026)
+
+Ringkasnya (versi lengkap ada di README, bagian "Fitur keamanan"):
+
+- **Kode pemulihan sekali-tampil.** Saat passcode dibuat/diganti, `buatPemulihan()` membuat kode 12 karakter
+  (`ABCDEFGHJKMNPQRSTVWXYZ23456789`, ≈59 bit) dan menurunkan `Kc` dengan PBKDF2-SHA256 210.000 iterasi
+  memakai **salt terpisah** dari salt passcode → simpan `verifier = SHA-256(Kc)` plus kunci data yang
+  dibungkus AES-GCM 256 (`{iv, ct}`) di field `pemulihan` pada `keuangan-bisnis-pribadi:auth:v1`.
+  Kode hanya muncul sekali (`kodePemulihanBaru` di state memori → dialog `KodePemulihanDialog`), lalu
+  hilang; setelah itu aplikasi hanya bisa memverifikasi, tidak bisa menampilkan ulang.
+- **Jalur masuk alternatif & reset.** Layar `Masuk dengan kode pemulihan` (`bukaDenganKodePemulihan`)
+  memverifikasi verifier, membuka bungkusan kunci data, lalu membuka aplikasi. Dari sana panel Keamanan
+  menawarkan `aturPasscodeBaru` — kunci data baru dibungkus ulang dengan kode yang sama (`balutKembali`),
+  jadi data tidak hilang dan kode lama tetap berlaku. Selama sesi itu, kunci `Kc` disimpan di ref memori
+  supaya tidak perlu mengetik kode lagi saat passcode diganti (`ubahPasscode`).
+- **Peringatan lupa passcode.** Layar setup dan layar kunci (tautan "Lupa passcode?") menulis tegas bahwa
+  passcode tidak bisa dipulihkan, dan menyebut dua penyelamat: cadangan `.json` dan kode pemulihan.
+- **Pengingat cadangan `.json`.** Status terpisah `keuangan-bisnis-pribadi:cadangan:v1`
+  (`{terakhirEkspor, jumlahSaatItu, tundaSampai}`) dihitung `lib/cadangan/pengingat.ts`; kartu
+  `PengingatCadangan` muncul di bawah kartu saldo, bisa langsung ekspor atau ditunda 7 hari. Tidak ada
+  perubahan format ekspor/CSV/Excel, hanya pencatatan waktu (callback `onCadanganEkspor` dari ExportPanel
+  dan tombol di kartu).
